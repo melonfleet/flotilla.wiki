@@ -48,7 +48,7 @@ The four settings for managing other Macs. **All four are disabled**, and each s
 
 > *"Host mode arrives in Phase 2. Nothing listens on a port and no peer can connect today."*
 
-**Mode**, **Listen port**, **Advertise via Bonjour**, **Identity Keychain label**.
+**Mode**, **Port**, **Discoverable on this network**, **Identity Keychain label**.
 
 They are also **withheld from the MDM configuration payload**, so an administrator cannot push a
 value the app ignores — which matters more than the in-app case, because the person being deceived
