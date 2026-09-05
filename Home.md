@@ -1,0 +1,47 @@
+# Flotilla
+
+**Apple's containers, with a window.**
+
+Apple shipped `container` for macOS and left it on the command line. Flotilla is the native app
+on top: containers, images, volumes, networks and the virtual machines they run inside — plus a
+real terminal in every container.
+
+These pages are about **using** the app. For architecture, decisions and the reasoning behind
+them, read the repository: `README.md`, `DECISIONS.md` and `CLAUDE.md`.
+
+## Start here
+
+| | |
+|---|---|
+| [Requirements and install](Requirements-and-Install) | What you need, and how to get the app while there is no release |
+| [First run](First-Run) | What Flotilla checks before it can do anything, and what it does if a check fails |
+| [Troubleshooting](Troubleshooting) | The failures that are expected, explained — start here if something looks broken |
+
+## Using it
+
+| | |
+|---|---|
+| [The dashboard](Dashboard) | What the numbers mean, and why they differ from Activity Monitor |
+| [Containers](Containers) | Lifecycle, the row actions, cards versus table, and what cannot be edited |
+| [Machines](Machines) | The Linux VMs your containers run inside, and which images actually boot |
+| [Terminal](Terminal) | A shell inside a container or a machine |
+| [Logs and diagnostics](Logs-and-Diagnostics) | The aggregated feed, and the support bundle |
+| [Settings](Settings) | Every setting, including the ones deliberately disabled |
+
+## Understanding it
+
+| | |
+|---|---|
+| [Security model](Security-Model) | The allowlist, and the three capability policies |
+| [Building from source](Building-from-Source) | macOS and Linux, and the invariant checks |
+| [FAQ](FAQ) | Short answers, including why there is no download yet |
+
+## The short version of what it is not
+
+Flotilla **shells out** to Apple's `container` and decodes its JSON. It does not link the
+Containerization framework, does not reimplement the runtime, and does not talk to the daemon over
+XPC. Every command it runs is validated against a default-deny allowlist first, and the app will
+show you the exact command it used.
+
+It is a **personal, non-commercial** project, and it is free: no account, no sign-in, no
+telemetry, no subscription.

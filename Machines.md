@@ -1,0 +1,53 @@
+# Machines
+
+A **machine** is the Linux virtual machine your containers run inside. Apple's `container` boots
+one per container by default and keeps persistent ones you create. They live under a
+**Virtualisation** heading in the sidebar because they are a different kind of thing from a
+container, not a peer of one.
+
+Machines get the same shapes as containers: list/cards toggle, state filter, hideable columns, row
+actions, and an embedded detail with **Overview · Shell · Logs · Settings · Inspect**.
+
+## Which images actually boot — read this before creating one
+
+**Use `alpine`.** The create form used to offer Ubuntu, Debian and Fedora. **None of them boot as
+a machine.** Each one pulls roughly 100 MB, creates a machine record, and then dies.
+
+The form now offers what has actually been run successfully. This is the single most useful thing
+on this page: a picker whose options fail is worse than no picker, because you cannot tell your
+mistake from the tool's.
+
+## Creating one
+
+The defaults are **2 cores and 4 GB**.
+
+`container machine create` itself defaults to half the host, which on a well-specified Mac proposes
+something like 6 cores and 32 GB for a scratch VM. Matching the CLI sounded principled and gave
+bad advice, so Flotilla proposes something sensible instead. The steppers still reach the full
+host if you want it.
+
+## Editing a running machine
+
+You can edit a running machine's settings, and Flotilla will save them.
+
+`container machine set` **accepts changes on a running machine** and applies them at next start.
+Flotilla therefore tells you *"saved, not yet in effect"* rather than blocking you or pretending it
+took effect immediately. An earlier plan was to refuse the edit until you stopped the machine —
+that turned out to be a restriction the CLI does not have, and inventing one to make the UI tidier
+is the wrong trade.
+
+## Home-mount escalation
+
+Changing a machine's home mount from read-only to read-write is a real widening of what containers
+on that machine can reach, so Flotilla confirms it.
+
+Worth knowing if you are reading the code: `machine ls` does not return the home-mount value at
+all, so a guard that compared against it was unreachable for every machine, and the Configuration
+tab displayed "Read-write" for a machine the CLI reported as `ro`. It now reads the value from
+`inspect` and fails closed when it is absent.
+
+## Start reporting success when it failed
+
+`container machine start` does not exist. Starting is `container machine run`, which — with no
+command — needs a PTY and fails *after* booting the VM. So a zero exit is not proof of anything,
+and Flotilla verifies the machine's actual state rather than trusting the exit code.
