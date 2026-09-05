@@ -43,5 +43,5 @@ Containerization framework, does not reimplement the runtime, and does not talk 
 XPC. Every command it runs is validated against a default-deny allowlist first, and the app will
 show you the exact command it used.
 
-It is a **personal, non-commercial** project, and it is free: no account, no sign-in, no
-telemetry, no subscription.
+It is a **personal project**, free to use — no account, no sign-in, no telemetry, no
+subscription — and open source under **Apache-2.0**.

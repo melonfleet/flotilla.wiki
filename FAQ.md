@@ -8,10 +8,17 @@ commands.
 
 ### Is it free? Is it open source?
 
-**Free**, yes: no account, no sign-in, no telemetry, no subscription, no paid tier.
+**Both.**
 
-**Open source** is a separate question, and the honest answer is *not yet decided*. The code is
-public to be read; see `LICENSE` in the repository for what is currently granted.
+Free to use: no account, no sign-in, no telemetry, no subscription, no paid tier.
+
+Open source under **Apache-2.0** — the same licence Apple uses for `container` itself. You may
+use, modify and redistribute it, including commercially, provided you keep the notices. It also
+carries an explicit patent grant, which a permissive licence like MIT does not.
+
+The **names and marks are reserved separately** and are not covered by the licence: *Flotilla*,
+*melonfleet*, the wordmark and the app icon. Fork the code freely — give the fork its own name and
+icon, so nobody is left guessing which build they are running. See `NOTICE` in the repository.
 
 ### Does it need Docker?
 
