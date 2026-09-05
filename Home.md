@@ -22,6 +22,7 @@ them, read the repository: `README.md`, `DECISIONS.md` and `CLAUDE.md`.
 | | |
 |---|---|
 | [The dashboard](Dashboard) | What the numbers mean, and why they differ from Activity Monitor |
+| [Menu bar and window](Menu-Bar-and-Window) | The glance popover, and the window's own controls |
 | [Views and filtering](Views-and-Filtering) | Table or cards, columns, filtering, sorting, and bulk actions |
 | [Containers](Containers) | Lifecycle, row actions, the detail tabs, and what cannot be edited |
 | [Images](Images) | Pulling, building from a Dockerfile, tagging, pruning, and the run form |

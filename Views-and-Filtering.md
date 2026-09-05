@@ -54,9 +54,10 @@ state column is still sortable, so running-first is one click away.
 
 ## Selecting more than one
 
-The table multi-selects. With a selection, the row actions become bulk actions — **Start 4**,
-**Stop 4**, **Restart 4**, **Delete 4…** — labelled with the count so you can see what you are
-about to do before you do it.
+The table multi-selects. With a selection, a bulk bar appears with **Start**, **Stop**,
+**Restart** and **Delete**, and the count of what is selected shown alongside it, so you can see
+the scope before you act. The right-click menu spells the count into the item itself —
+*Delete 4…*
 
 **Bulk deletion always asks, and that cannot be turned off.** The *Confirm destructive actions*
 setting governs single items only. A setting that appeared to disable bulk confirmation once
@@ -73,8 +74,8 @@ machines, images, volumes and networks every sixth tick — see [The dashboard](
 
 ## Published ports: Copy is the primary action
 
-On a container with published ports, **Copy** is the main action and **Open in browser** is
-secondary — and its tooltip says what it assumes.
+On a container with published ports, **Copy** is the main action and **Open** is secondary — and
+its tooltip says what it assumes rather than implying every port answers HTTP.
 
 The reason is a real mistake: clicking Open on a container publishing 8080 returned "empty
 response". The link was working perfectly; the container was running `sleep` with nothing

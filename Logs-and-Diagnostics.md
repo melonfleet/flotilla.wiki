@@ -2,16 +2,22 @@
 
 ## The aggregated feed
 
-**Logs** in the sidebar is every source in one feed, each line tagged with where it came from,
-filterable by name or by text.
+**Logs** in the sidebar combines the **running** containers and machines into one feed, each line
+tagged with where it came from.
+
+The controls: **Kind** picks ordinary output or the **Boot** log; a source selector offers
+**All sources** or any individual container or machine; **Lines** caps the request at 100, 200,
+500 or 1000; and **Refresh** re-reads. Stopped things are not in the feed — there is nothing running to
+read from.
 
 It was per-source blocks first, which reads well with two containers and turns into a scrolling
 exercise with five. One stream you can filter is almost always what you actually want.
 
-Two settings control how much is kept — see [Settings](Settings):
+Three settings, on the Advanced tab — see [Settings](Settings):
 
-- **`logTailLines`** — how many lines are requested per source.
-- **`logBufferLineCap`** — how many are retained in memory.
+- **Lines requested when opening logs** — how many are asked for per source.
+- **Log buffer cap per container** — how many are retained in memory.
+- **Show timestamps**.
 
 ## Logs are snapshots, not a live tail
 

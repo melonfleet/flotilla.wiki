@@ -12,7 +12,9 @@ Anything you run here affects the container."* That is not a disclaimer for its 
 a root shell, and the app should say so rather than let the tab imply something gentler.
 
 You can open **several shells per container**; each becomes a tab, and you close them
-individually. Machines get the same thing under their **Shell** tab.
+individually. A tab can be renamed with **Rename…**, and **Reset name** puts it back — useful once
+you have four open and "Shell 3" stops meaning anything. Machines get the same thing under their
+**Shell** tab.
 
 ## What is underneath
 

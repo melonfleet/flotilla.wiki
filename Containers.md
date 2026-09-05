@@ -12,12 +12,13 @@ bulk actions are all covered in **[Views and filtering](Views-and-Filtering)**.
 
 ## Row actions
 
-Each row carries `Stop` (or `Start`), `Restart`, an overflow menu, and `Delete`. They are always
-visible, icon-only, and on the row they act on — rather than appearing on hover or requiring you
-to select the row first.
+Each row carries the lifecycle controls, an overflow menu and `Delete`, icon-only and on the row
+they act on rather than appearing on hover. Which controls appear depends on state — a stopped
+container has no Restart, and the slot holds a placeholder so the columns stay aligned.
 
-**Deleting always asks.** Bulk deletion always asks and cannot be turned off. `Delete` on a single
-container honours the *Confirm destructive actions* setting.
+**Bulk deletion always asks and cannot be turned off.** Single-item deletion asks only when
+*Confirm destructive actions* is on in Settings — turn it off and a single Delete goes straight
+through.
 
 That rule lives in one place — `DeletePolicy` in the core, which is tested — rather than being
 reimplemented per screen. The reason is instructive: there used to be five private copies of the
@@ -55,10 +56,14 @@ them over would silently reapply the image's defaults as if you had chosen them.
 
 ## Copy
 
-The overflow menu copies the container's ID, its IP address, the `container` command that would
-recreate it, or the full inspect JSON with secrets redacted. All of it is available in Cards too.
+The overflow menu has **Details…**, jumps straight to **Logs**, **Terminal**, **Configuration**
+or **Inspect**, offers **Force Kill** alongside the ordinary stop, and a **Copy** submenu with
+**Name**, **Image**, **IP Address** and **Port URL**. All of it is available in Cards too.
 
-## Starting from a file instead of a form
+The Inspect tab has its own **Copy** — the full payload with secrets redacted — plus **Save…**, a
+**JSON / Table** toggle and a **Filter keys** field.
 
-**Import Flotillafile…** reads a declarative description of machines and containers and turns it
-into pre-filled forms you still confirm. See [Flotillafile](Flotillafile).
+## The Logs tab's own controls
+
+Separate from the sidebar's combined feed: **Boot Log** as well as the ordinary output,
+**Timestamps**, **Wrap**, **Follow**, **Reload** and **Copy**.

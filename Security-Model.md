@@ -7,7 +7,7 @@ Flotilla runs commands on your Mac. This page is what stops it running the wrong
 ```
 SwiftUI app  ──▶  ContainerCLI  ──▶  Allowlist  ──▶  ContainerHost  ──▶  container(1)
                                           │
-                         MountPolicy · ExecPolicy · WirePolicy
+                              MountPolicy · ExecPolicy
 ```
 
 `ContainerHost` is the execution spine. UI code never builds a raw command and never cares whether
@@ -57,19 +57,19 @@ policy roots anyway.
 `.interactiveShell`, which only a CLI built for the machine's own owner carries. See
 [Terminal](Terminal).
 
-### WirePolicy — the third dimension, held in reserve
+### The third dimension, held in reserve
 
 Some commands are **well-formed and still dangerous** — no argument shape can refuse them, because
-there is nothing wrong with their arguments. `WirePolicy` plus a per-spec exposure level is the
-answer to that class, and it exists in the core today so the boundary is designed before anything
-needs it rather than retrofitted afterwards.
+there is nothing wrong with their arguments. That class needs a different kind of answer from
+argument validation, and the core carries one so the boundary is designed before anything needs it
+rather than retrofitted afterwards.
 
-The default is `.localOwner`, and today that is the only value anything is built with.
+Today it has exactly one setting: everything is built for the owner of this Mac.
 
 ## What is not built, and is not pretended to be
 
 - **Nothing listens.** The app opens no port and accepts no connection. Managing more than one
-  Mac is planned for a later release; the design is not published.
+  Mac is planned for a later release; how it will work is not published.
 - **No App Sandbox** for v1. Hardened runtime, Developer ID signing, notarisation and least
   entitlements do apply. This is a recorded decision, not an oversight.
 - **No updater**, so no update channel to compromise.

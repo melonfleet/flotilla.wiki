@@ -8,6 +8,7 @@
 
 **Using it**
 - [The dashboard](Dashboard)
+- [Menu bar and window](Menu-Bar-and-Window)
 - [Views and filtering](Views-and-Filtering)
 - [Containers](Containers)
 - [Images](Images)

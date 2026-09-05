@@ -26,20 +26,31 @@ something like 6 cores and 32 GB for a scratch VM. Matching the CLI sounded prin
 bad advice, so Flotilla proposes something sensible instead. The steppers still reach the full
 host if you want it.
 
+## Row and menu actions
+
+Beyond Start, Stop, Restart and Delete: **Edit Settings…** opens the machine's settings,
+**Set as Default** makes it the machine new containers use, **Start and open shell** does both in
+one step, and a **Copy** submenu offers **Name**, **IP Address** and **Image**.
+
+The Logs tab has a selector for the **machine log** or the **boot log** — the boot log being the
+one you want when a machine will not come up.
+
 ## Editing a running machine
 
-You can edit a running machine's settings, and Flotilla will save them.
+You can edit a running machine's settings, and Flotilla will save them. **Apply** saves;
+**Apply and Restart** saves and cycles the machine so the change takes effect now.
 
 `container machine set` **accepts changes on a running machine** and applies them at next start.
-Flotilla therefore tells you *"saved, not yet in effect"* rather than blocking you or pretending it
-took effect immediately. An earlier plan was to refuse the edit until you stopped the machine —
+Flotilla therefore says either **"Saved — applies on next start"** or, for a running machine,
+**"Saved — still running on the previous values"**, rather than blocking you or pretending the
+change took effect. An earlier plan was to refuse the edit until you stopped the machine —
 that turned out to be a restriction the CLI does not have, and inventing one to make the UI tidier
 is the wrong trade.
 
 ## Home-mount escalation
 
-Changing a machine's home mount from read-only to read-write is a real widening of what containers
-on that machine can reach, so Flotilla confirms it.
+**Mount Home Read-Write** changes the home mount from read-only, which is a real widening of what
+containers on that machine can reach — so Flotilla confirms it.
 
 Worth knowing if you are reading the code: `machine ls` does not return the home-mount value at
 all, so a guard that compared against it was unreachable for every machine, and the Configuration

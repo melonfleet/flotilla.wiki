@@ -52,7 +52,8 @@ record and dies. See [Machines](Machines).
 ## Machine settings saved but nothing changed
 
 Correct behaviour. `container machine set` accepts changes on a running machine and applies them at
-**next start**. Flotilla says *"saved, not yet in effect"*. Stop and start the machine.
+**next start**. Flotilla says **"Saved — still running on the previous values"**. Stop and start
+the machine, or use **Apply and Restart**.
 
 ## I cannot edit a container's settings
 

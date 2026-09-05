@@ -22,7 +22,13 @@ pull that needs a login will fail with the CLI's own error. If you have already 
 
 **Build an image from a Dockerfile…** in the Images toolbar.
 
-You pick a **context directory** in a file panel, name the tag, and Flotilla runs the build.
+You pick a **context directory** with **Choose…**, name the tag — `myapp:latest` is the
+placeholder — and Flotilla runs the build. Also on the form:
+
+- **Dockerfile path**, defaulting to `<context>/Dockerfile`.
+- **Target stage**, for a multi-stage Dockerfile. Optional.
+- **Platform**, defaulting to `linux/arm64`.
+- **Ignore the build cache**, for when a cached layer is the problem.
 
 ### Why the file panel matters
 
@@ -51,6 +57,12 @@ Two related details:
 **Tag…** on a row, or from the overflow menu. Source and target are both validated as image
 references before anything runs.
 
+### Filtering a long image list
+
+Images filter and sort by **architecture / platform**, **size**, **age** and **label**, and the
+row has a **Copy** submenu. All the usual column hiding applies — see
+[Views and filtering](Views-and-Filtering).
+
 ## Deleting and pruning
 
 **Delete** removes one image. **Delete images no container is using** is the prune action — it is
@@ -66,12 +78,21 @@ confirms and that cannot be turned off.
 
 ## What the run form gives you
 
-- Image reference, name, published ports, environment variables, volume mounts, CPU and memory.
-- A **live command preview** that shows the exact `container run …` Flotilla will execute, updated
-  as you type and **validated against the allowlist** as you go.
-- Errors that stay quiet until a required field has content. An empty image field is *not filled
-  in yet*, not *wrong*, and an earlier version showed two red validation errors on a form you had
-  not touched.
+- Image reference and container name.
+- **Published ports**, **environment variables** and **volume mounts** — each an add-and-remove
+  list with a counter showing how many of the maximum you have used.
+- A **Command** to run instead of the image's own entrypoint.
+- **Detach (run in background)** — on for a service, off when you want to watch it.
+- **Limit CPU and memory**, which reveals the two fields. Left alone, the defaults come from
+  Settings ▸ Resources, and the form says so.
+- A **live command preview** showing the exact `container run …` that will execute, updated as you
+  type and **validated against the allowlist** as you go, with **Copy the container command to the
+  clipboard** beside it.
+- A verdict rather than a guess: **"Valid — ready to run."** or **"Fix the highlighted field to
+  run this."**
+
+Errors stay quiet until a required field has content. An empty image field is *not filled in yet*,
+not *wrong* — an earlier version showed two red validation errors on a form you had not touched.
 
 The preview is the honest part: if the allowlist would refuse what you have typed, you find out on
 the form rather than after pressing Run.

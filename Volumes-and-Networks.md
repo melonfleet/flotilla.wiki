@@ -1,8 +1,11 @@
 # Volumes and networks
 
 Both sit under **Containers** in the sidebar, because that is what they are for. Both get the same
-shapes as every other section: table or cards, hideable columns, filter, search, row actions, and
-an embedded detail with an Inspect tab.
+shapes as every other section: table or cards, hideable columns, filter, search and row actions.
+
+Unlike containers and machines, they have **no embedded detail screen** — **Inspect** opens a
+sheet, which is the right weight for something with this little state. Both also have a **Copy**
+submenu on the row.
 
 ## Volumes
 
@@ -12,8 +15,9 @@ writes disappears when it is removed.
 **Create a volume…** in the Volumes toolbar. A volume needs only a name, and the name is validated
 as an identifier before anything runs.
 
-**Delete** removes one, and asks first — naming the volume in the dialog rather than saying "this
-item", because a volume is exactly the kind of thing you do not want to delete the wrong one of.
+**Delete** removes one. When *Confirm destructive actions* is on it asks first, naming the volume
+rather than saying "this item" — a volume is exactly the kind of thing you do not want to delete
+the wrong one of. Deleting several always asks.
 
 The empty state reads *"Create one to persist data across container runs."* — it says what a
 volume is *for*, on the assumption that if you have none you may not yet know.
@@ -49,16 +53,14 @@ name without publishing ports to your Mac.
 **Create a network…** in the Networks toolbar. The detail view shows **addressing** — the subnet
 and gateway the runtime assigned.
 
-**Delete** removes one and asks first. The **built-in network cannot be deleted**, and its delete
-button is *disabled* rather than spinning forever — an early version passed "you cannot delete
+**Delete** removes one, asking first when *Confirm destructive actions* is on. The **built-in
+network cannot be deleted**, and its delete button is *disabled* rather than spinning forever — an early version passed "you cannot delete
 this" as the *busy* flag, so the button span indefinitely, claiming the app was working when it was
 actually refusing. **Busy and unavailable are different states** and now have separate parameters.
 
 The empty state reads *"Create one to give containers an isolated network."*
 
-## What is not here
+### Columns and filters
 
-No IPv6 subnet configuration surface, and no network plugin options. Both are allowlisted at the
-CLI level — `--subnet-v6` and `--plugin` were found missing from the specs during an audit of the
-captured `--help` output and added — but there is no UI for them. If you need those, use the CLI
-directly; Flotilla will show the network it created either way.
+Networks filter by **built-in or user-defined** and can show **Labels**. Volumes can show
+**Size**, **Labels** and **Driver**. Both sets are hideable like any other column.

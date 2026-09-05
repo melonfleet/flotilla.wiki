@@ -1,7 +1,11 @@
 # The dashboard
 
-What the whole Mac is doing: memory pressure over the last five minutes, disk and network
-throughput, and every container's CPU, memory and I/O in one table.
+What the whole Mac is doing, in three bands — **Hosts**, **Pressure** and **Resources** —
+above a table of **running** containers with their CPU, memory, I/O and PIDs. Stopped containers
+are not in it; the table is about what is consuming something right now.
+
+**Range** switches the pressure graph between **5m**, **15m** and **1h**. A container's row has
+**Open** to jump to it, and anything unhealthy is collected under **Needs attention**.
 
 ## The numbers, and why they differ from Activity Monitor
 
@@ -21,9 +25,10 @@ time.
 
 ## Refresh cadence
 
-Containers and their stats refresh on the poll interval (see [Settings](Settings)). Machines,
-images, volumes and networks refresh every **sixth** tick — roughly every 30 seconds at the
-default interval.
+Containers and their stats have **two separate intervals** — *Refresh containers every* and
+*Refresh stats every* in [Settings](Settings) — because sampling stats is more expensive than
+listing containers and tying them together would mean paying the higher cost for both. Machines,
+images, volumes and networks refresh every **sixth** container tick.
 
 That is a deliberate compromise. Refreshing all five collections every tick would spawn several
 processes a second for state that barely changes; refreshing them only when you look at them meant
@@ -31,7 +36,12 @@ the Activity feed and the sidebar counts were silently wrong until you visited t
 
 ## Activity
 
-A feed of what changed. Two kinds of entry end up in it:
+A feed of what changed, with **Kind** and **Subject** filters, **Clear filters** when you have set
+both and want out, and drill-down from an entry to the thing it happened to. The same feed appears
+as a collapsible **Recent activity** strip at the bottom of the container and machine sections, so
+you can see what just happened without leaving the list.
+
+Two kinds of entry end up in it:
 
 - **Observed transitions** — the poll loop comparing one refresh with the next.
 - **Performed actions** — recorded by whatever performed them.
