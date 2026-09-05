@@ -40,15 +40,17 @@ grammar, every action is reproducible by hand, and the trust boundary is one pla
 
 ### Can it manage containers on other Macs?
 
-**Not yet.** That is Phase 2 and it is genuinely not built: no transport, no mTLS runtime, no
-listener, no Bonjour. Nothing in the shipping app opens a port. The related settings are visible,
-disabled, and say why — and are withheld from the MDM payload so an administrator cannot push a
-value the app ignores.
+**Not yet.** Managing more than one Mac is planned for a later release and is genuinely not
+built: nothing in the shipping app opens a port or accepts a connection. The related settings are
+visible, disabled, and say why — and are withheld from the MDM payload so an administrator cannot
+push a value the app ignores.
 
-### Will it be an SSH wrapper?
+How it will work is not published yet.
 
-No. The design is Network.framework with mTLS, Bonjour discovery, and mandatory manual host entry
-for routed networks. Not SSH, not gRPC, not a generic remote shell, not Kubernetes.
+### Is it a Kubernetes thing?
+
+No. Flotilla manages containers on a Mac. It is not an orchestrator, not a scheduler, and has no
+cluster concept.
 
 ### Does it send anything anywhere?
 

@@ -3,7 +3,7 @@
 A **machine** is the Linux virtual machine your containers run inside. Apple's `container` boots
 one per container by default and keeps persistent ones you create. They live under a
 **Virtualisation** heading in the sidebar because they are a different kind of thing from a
-container, not a peer of one.
+container, not another container.
 
 Machines get the same shapes as containers: list/cards toggle, state filter, hideable columns, row
 actions, and an embedded detail with **Overview · Shell · Logs · Settings · Inspect**.

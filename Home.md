@@ -22,9 +22,14 @@ them, read the repository: `README.md`, `DECISIONS.md` and `CLAUDE.md`.
 | | |
 |---|---|
 | [The dashboard](Dashboard) | What the numbers mean, and why they differ from Activity Monitor |
-| [Containers](Containers) | Lifecycle, the row actions, cards versus table, and what cannot be edited |
+| [Views and filtering](Views-and-Filtering) | Table or cards, columns, filtering, sorting, and bulk actions |
+| [Containers](Containers) | Lifecycle, row actions, the detail tabs, and what cannot be edited |
+| [Images](Images) | Pulling, building from a Dockerfile, tagging, pruning, and the run form |
+| [Volumes and networks](Volumes-and-Networks) | Creating them, and how mounts are spelled |
 | [Machines](Machines) | The Linux VMs your containers run inside, and which images actually boot |
 | [Terminal](Terminal) | A shell inside a container or a machine |
+| [Files](Files) | Browsing a container's filesystem, and copying files in and out |
+| [Flotillafile](Flotillafile) | Describing machines and containers in one file |
 | [Logs and diagnostics](Logs-and-Diagnostics) | The aggregated feed, and the support bundle |
 | [Settings](Settings) | Every setting, including the ones deliberately disabled |
 

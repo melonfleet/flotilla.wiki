@@ -37,7 +37,7 @@ swift build
 swift test
 ```
 
-`FlotillaCore` is kept free of SwiftUI, AppKit, Network.framework and Security **on purpose**, so
+`FlotillaCore` is kept free of SwiftUI, AppKit and every other Apple-only framework **on purpose**, so
 core and data work stays independently verifiable off a Mac. Do not add Apple-only imports to it —
 that breaks the build that provides the verification.
 

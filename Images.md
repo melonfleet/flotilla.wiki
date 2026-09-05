@@ -1,0 +1,83 @@
+# Images
+
+Everything you can do with images lives in the **Images** section: pull them, build them from a
+Dockerfile, tag them, delete them, prune the unused ones, and run a container from one.
+
+## Pulling an image
+
+**Pull an image…** in the Images toolbar.
+
+Give it a reference — `alpine:latest`, `docker.io/library/nginx:alpine`,
+`ghcr.io/example/webapp:1.4.2`, or a digest-pinned `name@sha256:…`. A bare name works; the
+registry and `latest` are filled in the way the CLI fills them in.
+
+Pulls are slow and Flotilla expects that: the deadline for a pull is **30 minutes**, not the few
+seconds a list command gets. Progress is reported as the CLI reports it.
+
+**Private registries are not supported yet.** There is no registry-authentication surface, so a
+pull that needs a login will fail with the CLI's own error. If you have already authenticated
+`container` outside Flotilla, that credential is what gets used.
+
+## Building from a Dockerfile
+
+**Build an image from a Dockerfile…** in the Images toolbar.
+
+You pick a **context directory** in a file panel, name the tag, and Flotilla runs the build.
+
+### Why the file panel matters
+
+This is the one place Flotilla deliberately widens its own security boundary, and it is worth
+understanding because it is the model for how any future exception should look.
+
+Flotilla's default mount policy is **deny all host paths**. A build has to read a directory on your
+Mac, so for that one command Flotilla builds a CLI scoped to exactly the directory you chose —
+and nothing else.
+
+**The file panel is the authorisation.** You picking the folder *is* the grant. It is narrow,
+explicit, scoped to a single invocation, and named at the call site rather than inherited from a
+global setting somebody forgot about. The alternative — relaxing the shared policy — would have
+quietly widened bind mounts in the Run form too.
+
+Two related details:
+
+- The context path is **resolved through symlinks** before use. Choosing a folder in a panel and
+  having a link inside it silently redirect the build somewhere else is a real class of bug.
+- The context argument is **required**, even though the CLI defaults it to `.`. Defaulting it meant
+  a build silently archived the process working directory — and a relative path cannot be checked
+  against an absolute policy root anyway.
+
+## Tagging
+
+**Tag…** on a row, or from the overflow menu. Source and target are both validated as image
+references before anything runs.
+
+## Deleting and pruning
+
+**Delete** removes one image. **Delete images no container is using** is the prune action — it is
+labelled by what it does rather than as "Prune", because "prune" does not say what will be lost.
+
+Flotilla shows you **how many images** will go and asks before doing it. Bulk deletion always
+confirms and that cannot be turned off.
+
+## Running a container from an image
+
+**Run** on an image row opens the run form with that image prefilled. Same form as
+**Run a container…**, so there is one screen to learn rather than two.
+
+## What the run form gives you
+
+- Image reference, name, published ports, environment variables, volume mounts, CPU and memory.
+- A **live command preview** that shows the exact `container run …` Flotilla will execute, updated
+  as you type and **validated against the allowlist** as you go.
+- Errors that stay quiet until a required field has content. An empty image field is *not filled
+  in yet*, not *wrong*, and an earlier version showed two red validation errors on a form you had
+  not touched.
+
+The preview is the honest part: if the allowlist would refuse what you have typed, you find out on
+the form rather than after pressing Run.
+
+## Empty states say which kind of empty
+
+"Pull one to run a container from it" appears when you have no images. If you have images but a
+filter excludes them all, it says *that* instead. An app that draws the same blank pane for both
+makes you doubt the filter you just set.

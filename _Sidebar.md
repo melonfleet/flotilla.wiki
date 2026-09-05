@@ -8,9 +8,14 @@
 
 **Using it**
 - [The dashboard](Dashboard)
+- [Views and filtering](Views-and-Filtering)
 - [Containers](Containers)
+- [Images](Images)
+- [Volumes and networks](Volumes-and-Networks)
 - [Machines](Machines)
 - [Terminal](Terminal)
+- [Files](Files)
+- [Flotillafile](Flotillafile)
 - [Logs and diagnostics](Logs-and-Diagnostics)
 - [Settings](Settings)
 

@@ -30,11 +30,12 @@ The allowlist **refuses `exec <id> sh` by default**, and must keep doing so.
 
 The permissive grammar is selected by `ExecPolicy.interactiveShell`, which only a `ContainerCLI`
 built for the machine's own owner carries. The terminal reads the policy from the CLI it was handed
-rather than hardcoding it — so a CLI pointed at a remote peer makes the terminal refuse.
+rather than hardcoding it — so a CLI built without that capability makes the terminal refuse.
 
-The reason is worth stating plainly: **the same tokens sent over a remote connection are remote
-code execution on someone else's Mac.** The feature is safe here because the capability is scoped
-to the local owner, not because interactive shells are harmless.
+The reason is worth stating plainly: **an interactive shell grammar is arbitrary code execution.**
+The feature is safe here because the capability is scoped to the owner of this Mac, not because
+interactive shells are harmless. Anything that did not originate at this keyboard does not get
+it.
 
 See [Security model](Security-Model).
 

@@ -28,7 +28,7 @@ These eight are visible, disabled, and carry their reason verbatim from the regi
 
 | Setting | Reason shown |
 |---|---|
-| Mode, listen port, Bonjour, identity keychain label | *"Host mode arrives in Phase 2. Nothing listens on a port and no peer can connect today."* |
+| Four settings for managing other Macs | *"Host mode arrives in Phase 2. Nothing listens on a port and no peer can connect today."* |
 | Four update settings | *"Flotilla has no updater yet, so nothing checks for updates."* |
 
 They are also **withheld from the MDM configuration payload**. An administrator cannot push a

@@ -11,7 +11,7 @@ SwiftUI app  ──▶  ContainerCLI  ──▶  Allowlist  ──▶  Container
 ```
 
 `ContainerHost` is the execution spine. UI code never builds a raw command and never cares whether
-a host is local or remote. Every execution — read or mutation — crosses the **`Allowlist`**: a
+the command came from. Every execution — read or mutation — crosses the **`Allowlist`**: a
 **default-deny** table of **47 command specs**, each with typed argument shapes, a trailing-argument
 policy, and an exposure level.
 
@@ -57,18 +57,19 @@ policy roots anyway.
 `.interactiveShell`, which only a CLI built for the machine's own owner carries. See
 [Terminal](Terminal).
 
-### WirePolicy — what a remote peer may reach at all
+### WirePolicy — the third dimension, held in reserve
 
 Some commands are **well-formed and still dangerous** — no argument shape can refuse them, because
 there is nothing wrong with their arguments. `WirePolicy` plus a per-spec exposure level is the
-answer: a future remote peer builds its CLI as `.remotePeer` and simply cannot reach them.
+answer to that class, and it exists in the core today so the boundary is designed before anything
+needs it rather than retrofitted afterwards.
 
-The default is `.localOwner`, because **there is no wire yet**.
+The default is `.localOwner`, and today that is the only value anything is built with.
 
 ## What is not built, and is not pretended to be
 
-- **No listener. No transport. No mTLS runtime. No Bonjour.** Phase 2 exists as a design in
-  `reference/wire-protocol.md`; nothing in the shipping app opens a port.
+- **Nothing listens.** The app opens no port and accepts no connection. Managing more than one
+  Mac is planned for a later release; the design is not published.
 - **No App Sandbox** for v1. Hardened runtime, Developer ID signing, notarisation and least
   entitlements do apply. This is a recorded decision, not an oversight.
 - **No updater**, so no update channel to compromise.
