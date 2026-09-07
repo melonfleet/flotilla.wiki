@@ -21,6 +21,7 @@ them, read the repository: `README.md`, `DECISIONS.md` and `CLAUDE.md`.
 
 | | |
 |---|---|
+| [Machines and containers](Machines-and-Containers) | **Start here** — what a machine is, and why a container lives inside one |
 | [The dashboard](Dashboard) | What the numbers mean, and why they differ from Activity Monitor |
 | [Menu bar and window](Menu-Bar-and-Window) | The glance popover, and the window's own controls |
 | [Views and filtering](Views-and-Filtering) | Table or cards, columns, filtering, sorting, and bulk actions |

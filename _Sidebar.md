@@ -7,6 +7,7 @@
 - [Troubleshooting](Troubleshooting)
 
 **Using it**
+- [Machines and containers](Machines-and-Containers)
 - [The dashboard](Dashboard)
 - [Menu bar and window](Menu-Bar-and-Window)
 - [Views and filtering](Views-and-Filtering)

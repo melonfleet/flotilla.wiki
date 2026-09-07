@@ -54,6 +54,14 @@ Two related details:
 
 ## Tagging
 
+A tag is a **name pointing at an image**, not a copy of it. Tagging
+`docker.io/library/nginx:alpine` as `myapp:v1` gives you a second name for the same bytes — no
+disk is used, and deleting one name leaves the image reachable by the other.
+
+It is worth doing when you want a short local name instead of a long registry path, or a stable
+name like `myapp:current` that you can re-point at a newer image later without changing anything
+that refers to it.
+
 **Tag…** on a row, or from the overflow menu. Source and target are both validated as image
 references before anything runs.
 

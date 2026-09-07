@@ -1,6 +1,8 @@
 # Machines
 
-A **machine** is the Linux virtual machine your containers run inside. Apple's `container` boots
+A **machine** is the Linux virtual machine your containers run inside. If that relationship is
+not yet clear, read **[Machines and containers](Machines-and-Containers)** first — everything
+here assumes it. Apple's `container` boots
 one per container by default and keeps persistent ones you create. They live under a
 **Virtualisation** heading in the sidebar because they are a different kind of thing from a
 container, not another container.
