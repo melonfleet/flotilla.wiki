@@ -15,17 +15,30 @@ installed" on a machine where it was installed *and running*, and the bug was in
 development because an app launched from a terminal inherits the terminal's rich `PATH`.
 
 If the binary genuinely cannot be found, Flotilla says so and does not pretend to have an empty
-container list. You can also set the path yourself — see [Settings](Settings).
+container list. The message names **every directory it looked in**:
+
+> The container runtime is not available
+> Apple's `container` CLI was not found in: /usr/bin, /bin, /usr/sbin, /sbin, /usr/local/bin
+
+It does **not** currently link to Apple's releases, so if you need them they are at
+[apple/container](https://github.com/apple/container). You can also point Flotilla at the binary
+yourself — see **Binary path** in [Settings](Settings).
 
 ## 2. Is the runtime service running?
 
 `container system status` reports a stopped service by **exiting non-zero while printing valid
 status JSON**. Flotilla reads what the command printed rather than discarding it because the exit
 code was not zero, so it can tell "the service is stopped" apart from "something is actually
-wrong" — and offer to start it.
+wrong".
 
-Starting the service is a normal, unprivileged operation, so Flotilla will offer a button. It will
-never silently perform a privileged install.
+Starting the service is a normal, unprivileged operation. Flotilla will never silently perform a
+privileged install.
+
+> **Known gap, found in beta testing.** With the CLI installed but its service stopped, Flotilla
+> does not currently warn you or offer to start it — the state is detected but not surfaced. Until
+> that is fixed, run `container system start` yourself if the app looks empty when you know it
+> should not be. Settings ▸ Advanced ▸ *If the API service isn't running* is where the intended
+> behaviour will live.
 
 ## What you see first
 
