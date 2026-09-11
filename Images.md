@@ -3,9 +3,19 @@
 Everything you can do with images lives in the **Images** section: pull them, build them from a
 Dockerfile, tag them, delete them, prune the unused ones, and run a container from one.
 
-## Pulling an image
+## Getting an image: one form, two sources
 
-**Pull an image…** in the Images toolbar.
+**+** in the Images toolbar opens **New Image**, and **Source** at the top picks how:
+
+- **Pull** — download one somebody else published.
+- **Build** — make one from a Dockerfile on this Mac.
+
+They were two toolbar buttons and two screens. Both forms are short — pull is two fields, build
+is five — and neither filled the column it was given, so they share one screen with one
+information rail that follows whichever source you pick. The button in the corner is named for
+what it will do, **Pull** or **Build**, rather than a generic Create.
+
+## Pulling an image
 
 Give it a reference — `alpine:latest`, `docker.io/library/nginx:alpine`,
 `ghcr.io/example/webapp:1.4.2`, or a digest-pinned `name@sha256:…`. A bare name works; the
