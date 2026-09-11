@@ -14,6 +14,19 @@ registry and `latest` are filled in the way the CLI fills them in.
 Pulls are slow and Flotilla expects that: the deadline for a pull is **30 minutes**, not the few
 seconds a list command gets. Progress is reported as the CLI reports it.
 
+### HTTPS, or HTTP for a development registry
+
+**Connect using** picks the scheme, and it is **HTTPS** every time the form opens.
+
+`container` 1.4.1 removed the old `auto` scheme that fell back to plaintext on its own, so a
+registry with no TLS — a loopback or LAN development registry — is unreachable unless you ask for
+HTTP. Choosing it warns you that image layers cross the network unencrypted.
+
+It has to be an **anonymous** registry: `container` refuses to send credentials over HTTP even
+when you have asked for it, failing with *"refusing insecure credential exchange"*. And the
+choice is not remembered — a stored "use HTTP" would apply to your next pull from Docker Hub too,
+which is the silent downgrade 1.4.1 got rid of.
+
 **Private registries are not supported yet.** There is no registry-authentication surface, so a
 pull that needs a login will fail with the CLI's own error. If you have already authenticated
 `container` outside Flotilla, that credential is what gets used.
