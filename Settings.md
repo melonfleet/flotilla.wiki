@@ -95,6 +95,27 @@ See [Troubleshooting](Troubleshooting).
 
 There are also reset actions for returning settings to their defaults.
 
+## Where settings live
+
+**One key per setting**, in `dev.melonfleet.Flotilla`:
+
+```sh
+defaults read dev.melonfleet.Flotilla                       # every choice you have made
+defaults write dev.melonfleet.Flotilla pollIntervalSeconds -int 15
+```
+
+A key that is absent means "not chosen", so that listing is a list of decisions rather than a dump
+of the whole registry. A key of the wrong type is ignored and its built-in default applies.
+
+Settings used to be one JSON blob under a single `userSettings` key. It worked, and it was
+invisible to `defaults`, `plutil` and every script an admin already has — so an existing blob is
+moved to individual keys the first time a newer build starts, and then deleted.
+
+**Configuration profiles were never affected by that, either way.** MDM does not write an app's
+own preference domain; it writes `/Library/Managed Preferences/dev.melonfleet.Flotilla.plist` as
+two dictionaries, `defaults` (seeded, user may change) and `locked` (enforced), and those outrank
+anything above. `ManagedPayload` in the source is the payload shape.
+
 ## A note on persistence
 
 `FlotillaCore` is Foundation-only and deliberately cannot write to disk, so persistence lives in
