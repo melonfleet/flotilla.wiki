@@ -14,11 +14,16 @@ What the whole Mac is doing, top to bottom:
 
 Anything unhealthy is collected under **Needs attention**, above the table.
 
-The version sits in the bottom-right corner, the way Docker Desktop's does. **Click it and
-Flotilla asks GitHub whether a newer release exists** — a tick means you are on the latest, and
-an arrow means there is one to read about. It never checks on its own: not at launch, not on a
-timer, not in the background. The request carries nothing about you or your Mac and the answer
-is not stored, which is what keeps the [About](About) page's "no phone-home" claim true.
+The version sits in the bottom-right corner of the window, the way Docker Desktop's does, level
+with the runtime light on the other side. **Click it and Flotilla asks GitHub whether a newer
+release exists** — a tick means you are on the latest, an arrow means there is one to read about.
+
+By default it checks only when clicked. **Settings → Updates → "Check for new releases at
+launch"** makes it run once each time Flotilla starts instead; it ships **off**, because the
+[About](About) page and the README both promise Flotilla reaches nothing on its own unless you
+ask it to. Either way the request carries nothing about you or your Mac, the answer is not
+stored, and it never runs on a timer. The About page reads your setting and says which of the two
+is in force.
 
 There used to be a **Hosts** band at the top with a single "This Mac" row in it. With one host
 that was a heading, a card and a row to say two numbers, and it pushed everything below it down a
