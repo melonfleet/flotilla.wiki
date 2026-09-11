@@ -8,9 +8,9 @@ What the whole Mac is doing, top to bottom:
   switches it between **5m**, **15m** and **1h**.
 - **Throughput** and **Resources**, side by side. Throughput is network, disk and container disk
   as rates; Resources is what exists and what it costs on disk, each row a link to its section.
-- **Container utilisation** — a table of **running** containers with their CPU, memory, I/O and
-  PIDs. Stopped containers are not in it; the table is about what is consuming something right
-  now. It sizes itself to the containers you have, up to eight.
+- **Utilisation** — a table of **running** containers with their CPU, memory, I/O and PIDs, one
+  line each. Stopped containers are not in it; the table is about what is consuming something
+  right now. It sizes itself to the containers you have, up to eight.
 
 Anything unhealthy is collected under **Needs attention**, above the table.
 
