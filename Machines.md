@@ -36,8 +36,9 @@ Beyond Start, Stop, Restart and Delete: **Edit Settings…** opens the machine's
 the default affects, and which does *not* decide where containers run — **Start and open shell**
 does both in one step, and a **Copy** submenu offers **Name**, **IP Address** and **Image**.
 
-The Logs tab has a selector for the **machine log** or the **boot log** — the boot log being the
-one you want when a machine will not come up.
+The Logs tab is the same screen containers get: **Boot Log** — the one you want when a machine
+will not come up — plus **Timestamps**, **Wrap**, **Live**, search, **Reload**, **Copy** and
+**Save…**. See [Containers](Containers#the-logs-tabs-own-controls) for what Live does.
 
 ## Editing a running machine
 

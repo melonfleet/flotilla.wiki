@@ -66,4 +66,12 @@ The Inspect tab has its own **Copy** — the full payload with secrets redacted 
 ## The Logs tab's own controls
 
 Separate from the sidebar's combined feed: **Boot Log** as well as the ordinary output,
-**Timestamps**, **Wrap**, **Follow**, **Reload** and **Copy**.
+**Timestamps**, **Wrap**, **Live**, a search field, **Reload**, **Copy** and **Save…**.
+
+**Live** is a real stream, not a faster refresh. Flotilla runs `container logs --follow` and
+appends each line as it is written, keeping the newest in view — the same thing Console does. Turn
+it off, leave the tab, or close the window and the stream stops with it. Only Live lines carry a
+true timestamp: the ones fetched in a batch share the moment you fetched them, because
+`container logs` has no `--timestamps` of its own.
+
+The machine Logs tab is this same screen. They used to be two, and the machine's had none of it.
