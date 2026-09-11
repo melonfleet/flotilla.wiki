@@ -65,8 +65,14 @@ The Inspect tab has its own **Copy** — the full payload with secrets redacted 
 
 ## The Logs tab's own controls
 
-Separate from the sidebar's combined feed: **Boot Log** as well as the ordinary output,
-**Timestamps**, **Wrap**, **Live**, a search field, **Reload**, **Copy** and **Save…**.
+Separate from the sidebar's combined feed. Left to right: **Copy** and **Save…**, then
+**Reload** and **Live**, then an options button holding **Boot Log** and **Timestamps**, then the
+search field. Every button is an icon with its name in the tooltip, and the Inspect tab beside it
+is laid out the same way.
+
+Lines always wrap, left-aligned, the way Console shows a log. There used to be a **Wrap**
+checkbox; with it off the text was centred and looked shrunken, which is not something anyone
+wanted, so the option went rather than being repaired.
 
 **Live** is a real stream, not a faster refresh. Flotilla runs `container logs --follow` and
 appends each line as it is written, keeping the newest in view — the same thing Console does. Turn
