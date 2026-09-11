@@ -3,8 +3,8 @@
 **Apple's containers, with a window.**
 
 Apple shipped `container` for macOS and left it on the command line. Flotilla is the native app
-on top: containers, images, volumes, networks and the virtual machines they run inside — plus a
-real terminal in every container.
+on top: containers, images, volumes, networks and persistent Linux machines — plus a real
+terminal in every container.
 
 These pages are about **using** the app. For architecture, decisions and the reasoning behind
 them, read the repository: `README.md`, `DECISIONS.md` and `CLAUDE.md`.
@@ -21,14 +21,14 @@ them, read the repository: `README.md`, `DECISIONS.md` and `CLAUDE.md`.
 
 | | |
 |---|---|
-| [Machines and containers](Machines-and-Containers) | **Start here** — what a machine is, and why a container lives inside one |
+| [Machines and containers](Machines-and-Containers) | **Start here** — what a machine is, and why a container does *not* live inside one |
 | [The dashboard](Dashboard) | What the numbers mean, and why they differ from Activity Monitor |
 | [Menu bar and window](Menu-Bar-and-Window) | The glance popover, and the window's own controls |
 | [Views and filtering](Views-and-Filtering) | Table or cards, columns, filtering, sorting, and bulk actions |
 | [Containers](Containers) | Lifecycle, row actions, the detail tabs, and what cannot be edited |
 | [Images](Images) | Pulling, building from a Dockerfile, tagging, pruning, and the run form |
 | [Volumes and networks](Volumes-and-Networks) | Creating them, and how mounts are spelled |
-| [Machines](Machines) | The Linux VMs your containers run inside, and which images actually boot |
+| [Machines](Machines) | Persistent Linux VMs you keep and shell into, and which images actually boot |
 | [Terminal](Terminal) | A shell inside a container or a machine |
 | [Files](Files) | Browsing a container's filesystem, and copying files in and out |
 | [Flotillafile](Flotillafile) | Describing machines and containers in one file |

@@ -1,11 +1,12 @@
 # Machines
 
-A **machine** is the Linux virtual machine your containers run inside. If that relationship is
-not yet clear, read **[Machines and containers](Machines-and-Containers)** first — everything
-here assumes it. Apple's `container` boots
-one per container by default and keeps persistent ones you create. They live under a
-**Virtualisation** heading in the sidebar because they are a different kind of thing from a
-container, not another container.
+A **machine** is a persistent Linux VM you create and keep, and shell into yourself. It is **not**
+where your containers run — each container gets its own VM, and nothing you do here changes that.
+If that is a surprise, read **[Machines and containers](Machines-and-Containers)** first;
+everything on this page assumes it. Machines sit under a **Virtualisation** heading because they
+are a different kind of thing from a container, not because containers live in them.
+
+You can ignore this section entirely and use the rest of Flotilla normally.
 
 Machines get the same shapes as containers: list/cards toggle, state filter, hideable columns, row
 actions, and an embedded detail with **Overview · Shell · Logs · Settings · Inspect**.
@@ -31,8 +32,9 @@ host if you want it.
 ## Row and menu actions
 
 Beyond Start, Stop, Restart and Delete: **Edit Settings…** opens the machine's settings,
-**Set as Default** makes it the machine new containers use, **Start and open shell** does both in
-one step, and a **Copy** submenu offers **Name**, **IP Address** and **Image**.
+**Set as Default** records it as `container`'s default machine — whose own help does not say what
+the default affects, and which does *not* decide where containers run — **Start and open shell**
+does both in one step, and a **Copy** submenu offers **Name**, **IP Address** and **Image**.
 
 The Logs tab has a selector for the **machine log** or the **boot log** — the boot log being the
 one you want when a machine will not come up.

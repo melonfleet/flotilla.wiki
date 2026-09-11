@@ -57,9 +57,10 @@ The sidebar is grouped, and the grouping is the mental model:
   Virtualisation ── Machines
 ```
 
-**Machines sit under Virtualisation on purpose.** They are not containers; they are the Linux
-virtual machines your containers run *inside*. Understanding that one relationship explains most
-of the app — see [Machines](Machines).
+**Machines sit under Virtualisation on purpose.** They are not containers, and they are not
+where containers run either — each container gets its own VM. A machine is a persistent Linux VM
+you create and shell into, and you can ignore the section entirely. See
+[Machines and containers](Machines-and-Containers) for the measurement behind that.
 
 ## If the container list is empty
 
