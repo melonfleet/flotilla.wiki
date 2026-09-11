@@ -1,11 +1,23 @@
 # The dashboard
 
-What the whole Mac is doing, in three bands — **Hosts**, **Pressure** and **Resources** —
-above a table of **running** containers with their CPU, memory, I/O and PIDs. Stopped containers
-are not in it; the table is about what is consuming something right now.
+What the whole Mac is doing, top to bottom:
 
-**Range** switches the pressure graph between **5m**, **15m** and **1h**. A container's row has
-**Open** to jump to it, and anything unhealthy is collected under **Needs attention**.
+- **Pressure** — how much of this Mac is in use, and what it is carrying. The card opens with
+  "5 of 6 containers running · 0 of 2 machines running" and a dot for whether the runtime is
+  reachable, then CPU and memory as percentages of the host on one 0–100 graph. **Range**
+  switches it between **5m**, **15m** and **1h**.
+- **Throughput** and **Resources**, side by side. Throughput is network, disk and container disk
+  as rates; Resources is what exists and what it costs on disk, each row a link to its section.
+- **Container utilisation** — a table of **running** containers with their CPU, memory, I/O and
+  PIDs. Stopped containers are not in it; the table is about what is consuming something right
+  now. It sizes itself to the containers you have, up to eight.
+
+Anything unhealthy is collected under **Needs attention**, above the table.
+
+There used to be a **Hosts** band at the top with a single "This Mac" row in it. With one host
+that was a heading, a card and a row to say two numbers, and it pushed everything below it down a
+hundred points — so the numbers moved into Pressure, which is the panel about this machine anyway.
+It comes back as a list when Flotilla can manage more than one host.
 
 ## The numbers, and why they differ from Activity Monitor
 
