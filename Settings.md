@@ -2,7 +2,7 @@
 
 Six tabs: **General · Resources · Network · Updates · Fleet · Advanced**.
 
-Flotilla's settings are a **typed registry** with three tiers of precedence:
+flotilla's settings are a **typed registry** with three tiers of precedence:
 
 ```
 locked  ▸  overrides everything and disables the control
@@ -26,7 +26,7 @@ build** if a setting marked available has no code reading it.
 
 | Setting | What it does |
 |---|---|
-| **Show Dock icon** | Off puts Flotilla in the menu bar only. Only two states, because macOS has only two activation policies that differ — an earlier version offered three and two of them did the same thing. |
+| **Show Dock icon** | Off puts flotilla in the menu bar only. Only two states, because macOS has only two activation policies that differ — an earlier version offered three and two of them did the same thing. |
 | **Confirm destructive actions** | Governs **single-item** deletion. Bulk deletion always confirms and this does not affect it. |
 | **Refresh containers every** | How often the container list and its state refresh. |
 | **Refresh stats every** | CPU, memory and I/O sampling, on its **own** interval — stats are more expensive than a list, so they are deliberately not tied together. |
@@ -58,7 +58,7 @@ would not be at the keyboard to notice.
 
 Four settings, **all disabled**, each saying:
 
-> *"Flotilla has no updater yet, so nothing checks for updates."*
+> *"flotilla has no updater yet, so nothing checks for updates."*
 
 **Automatically check for updates**, **Automatically download updates**, **Check every**,
 **Update channel**.
@@ -71,12 +71,12 @@ The section for managing other Macs. Nothing here is active yet.
 
 | Setting | What it does |
 |---|---|
-| **Binary path** | Where Flotilla found the `container` binary, with an explanation of how it looked. Set it yourself when the automatic lookup picks something unexpected — see [Troubleshooting](Troubleshooting). |
-| **If the API service isn't running** | Whether Flotilla offers to start the container runtime service, always starts it, or never does. |
+| **Binary path** | Where flotilla found the `container` binary, with an explanation of how it looked. Set it yourself when the automatic lookup picks something unexpected — see [Troubleshooting](Troubleshooting). |
+| **If the API service isn't running** | Whether flotilla offers to start the container runtime service, always starts it, or never does. |
 | **Lines requested when opening logs** | How many lines are asked for per source. |
 | **Log buffer cap per container** | How many are retained in memory. |
 | **Show timestamps** | Timestamps in the log feed. |
-| **Keep a local error log** | Whether Flotilla records its own errors on disk, for the support bundle. |
+| **Keep a local error log** | Whether flotilla records its own errors on disk, for the support bundle. |
 | **Error log cap** | How much of it is kept. |
 
 ## Launch at login
@@ -90,7 +90,7 @@ See [Troubleshooting](Troubleshooting).
 
 ## Support bundle and About
 
-**About Flotilla** and the support bundle are reached from here. The bundle offers **Save…** and
+**About flotilla** and the support bundle are reached from here. The bundle offers **Save…** and
 **Show in Finder** once written. See [Logs and diagnostics](Logs-and-Diagnostics).
 
 There are also reset actions for returning settings to their defaults.

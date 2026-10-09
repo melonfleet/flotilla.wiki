@@ -16,7 +16,7 @@ Open source under **Apache-2.0** — the same licence Apple uses for `container`
 use, modify and redistribute it, including commercially, provided you keep the notices. It also
 carries an explicit patent grant, which a permissive licence like MIT does not.
 
-The **names and marks are reserved separately** and are not covered by the licence: *Flotilla*,
+The **names and marks are reserved separately** and are not covered by the licence: *flotilla*,
 *melonfleet*, the wordmark and the app icon. Fork the code freely — give the fork its own name and
 icon, so nobody is left guessing which build they are running. See `NOTICE` in the repository.
 
@@ -27,7 +27,7 @@ runtime.
 
 ### Does it replace `container`?
 
-No — it requires it. Flotilla builds a command, validates it, runs `container`, and decodes the
+No — it requires it. flotilla builds a command, validates it, runs `container`, and decodes the
 JSON. It shows you the exact command it used, so nothing happens that you could not have typed.
 
 ### Why shell out instead of linking Apple's framework?
@@ -49,7 +49,7 @@ How it will work is not published yet.
 
 ### Is it a Kubernetes thing?
 
-No. Flotilla manages containers on a Mac. It is not an orchestrator, not a scheduler, and has no
+No. flotilla manages containers on a Mac. It is not an orchestrator, not a scheduler, and has no
 cluster concept.
 
 ### Does it send anything anywhere?
@@ -63,7 +63,7 @@ Not planned. Distribution is Developer ID with notarisation.
 
 ### Intel Macs?
 
-No. Apple's container runtime requires Apple silicon and macOS 26, so Flotilla does too.
+No. Apple's container runtime requires Apple silicon and macOS 26, so flotilla does too.
 
 ### Why is a setting greyed out?
 
@@ -73,7 +73,7 @@ worse than a missing one, so they are visibly disabled instead. See [Settings](S
 
 ### Is the AI thing part of the app?
 
-No. Flotilla was built hand-in-hand with an AI assistant, and that is a fact about how it was
+No. flotilla was built hand-in-hand with an AI assistant, and that is a fact about how it was
 written, not a feature of it. **There is no AI in the app**, no MCP server, no model integration,
 and nothing phones a model at runtime.
 

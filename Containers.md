@@ -46,7 +46,7 @@ Reopening a container returns you to the tab you were last on for it.
 ## What you cannot edit, and why
 
 **A container has no editable settings.** This is not an omission — `container` has no `update`
-subcommand, so there is nothing Flotilla could call. Rather than offer a settings screen that
+subcommand, so there is nothing flotilla could call. Rather than offer a settings screen that
 could never save, the overflow menu has **Run Again with Changes…**, which opens a prefilled
 create form.
 
@@ -74,7 +74,7 @@ Lines always wrap, left-aligned, the way Console shows a log. There used to be a
 checkbox; with it off the text was centred and looked shrunken, which is not something anyone
 wanted, so the option went rather than being repaired.
 
-**Live** is a real stream, not a faster refresh. Flotilla runs `container logs --follow` and
+**Live** is a real stream, not a faster refresh. flotilla runs `container logs --follow` and
 appends each line as it is written, keeping the newest in view — the same thing Console does. Turn
 it off, leave the tab, or close the window and the stream stops with it. Only Live lines carry a
 true timestamp: the ones fetched in a batch share the moment you fetched them, because

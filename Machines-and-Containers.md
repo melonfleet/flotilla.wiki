@@ -68,7 +68,7 @@ Narrower than you would expect. `ubuntu`, `debian` and `fedora` are perfectly go
 images and **do not boot as machines** — each pulls around 100 MB, creates a machine record, and
 dies. They expect a full boot sequence and an init system that is not there.
 
-Flotilla's create form only offers images that have actually been booted successfully, which is
+flotilla's create form only offers images that have actually been booted successfully, which is
 why the list is short. See [Machines](Machines).
 
 ## Resources

@@ -7,7 +7,7 @@ incantation to remember, and no leaving the window.
 
 Open a container → **Terminal** tab → **Open shell**.
 
-Flotilla tells you what it is about to do before it does it: *"Opens `sh` inside «name» as root.
+flotilla tells you what it is about to do before it does it: *"Opens `sh` inside «name» as root.
 Anything you run here affects the container."* That is not a disclaimer for its own sake — it is
 a root shell, and the app should say so rather than let the tab imply something gentler.
 

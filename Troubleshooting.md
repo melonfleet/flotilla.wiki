@@ -8,7 +8,7 @@ page separates the two.
 Almost certainly a `PATH` problem, and it used to be a real bug.
 
 **A GUI-launched app does not inherit your shell's `PATH`.** LaunchServices hands a bundled app
-exactly `/usr/bin:/bin:/usr/sbin:/sbin`, and `container` lives in `/usr/local/bin`. Flotilla now
+exactly `/usr/bin:/bin:/usr/sbin:/sbin`, and `container` lives in `/usr/local/bin`. flotilla now
 looks there explicitly, so this should not happen — but if it does, set the path yourself in
 [Settings](Settings).
 
@@ -39,7 +39,7 @@ is only a fallback, and a window with its own `appearance` set ignores it.
 
 ## A window opens at login even in menu-bar-only mode
 
-**Known limitation.** With *Show Flotilla in: Menu bar*, the Dock icon correctly disappears but a
+**Known limitation.** With *Show flotilla in: Menu bar*, the Dock icon correctly disappears but a
 window still opens at login. Three approaches were tried and none held.
 
 Do not expect a fix before the app moves to a real Xcode project with an `NSWindow` delegate.
@@ -52,7 +52,7 @@ record and dies. See [Machines](Machines).
 ## Machine settings saved but nothing changed
 
 Correct behaviour. `container machine set` accepts changes on a running machine and applies them at
-**next start**. Flotilla says **"Saved — still running on the previous values"**. Stop and start
+**next start**. flotilla says **"Saved — still running on the previous values"**. Stop and start
 the machine, or use **Apply and Restart**.
 
 ## I cannot edit a container's settings

@@ -1,4 +1,4 @@
-### Flotilla
+### flotilla
 
 **Getting started**
 - [Home](Home)

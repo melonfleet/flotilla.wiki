@@ -15,12 +15,12 @@ What the whole Mac is doing, top to bottom:
 Anything unhealthy is collected under **Needs attention**, above the table.
 
 The version sits in the bottom-right corner of the window, the way Docker Desktop's does, level
-with the runtime light on the other side. **Click it and Flotilla asks GitHub whether a newer
+with the runtime light on the other side. **Click it and flotilla asks GitHub whether a newer
 release exists** — a tick means you are on the latest, an arrow means there is one to read about.
 
 By default it checks only when clicked. **Settings → Updates → "Check for new releases at
-launch"** makes it run once each time Flotilla starts instead; it ships **off**, because the
-[About](About) page and the README both promise Flotilla reaches nothing on its own unless you
+launch"** makes it run once each time flotilla starts instead; it ships **off**, because the
+[About](About) page and the README both promise flotilla reaches nothing on its own unless you
 ask it to. Either way the request carries nothing about you or your Mac, the answer is not
 stored, and it never runs on a timer. The About page reads your setting and says which of the two
 is in force.
@@ -28,11 +28,11 @@ is in force.
 There used to be a **Hosts** band at the top with a single "This Mac" row in it. With one host
 that was a heading, a card and a row to say two numbers, and it pushed everything below it down a
 hundred points — so the numbers moved into Pressure, which is the panel about this machine anyway.
-It comes back as a list when Flotilla can manage more than one host.
+It comes back as a list when flotilla can manage more than one host.
 
 ## The numbers, and why they differ from Activity Monitor
 
-Two things here are easy to get wrong, and Flotilla got both wrong once before measuring properly.
+Two things here are easy to get wrong, and flotilla got both wrong once before measuring properly.
 
 **Memory "used" is App Memory + Wired + Compressed.** An earlier version summed
 `active + inactive + wired + compressed` and reported memory at 96–98% permanently. `inactive_count`

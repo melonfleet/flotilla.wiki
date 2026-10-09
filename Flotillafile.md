@@ -33,7 +33,7 @@ anywhere and an extension it cannot rely on is not a check.
 
 ## Apple's `container` has no such format
 
-This is entirely Flotilla's own. There is no compose, manifest or declarative format anywhere in
+This is entirely flotilla's own. There is no compose, manifest or declarative format anywhere in
 `container` — verified against the captured `--help` corpus for every subcommand, not assumed.
 
 ## Format
