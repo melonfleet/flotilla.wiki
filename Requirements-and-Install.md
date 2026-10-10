@@ -3,15 +3,15 @@
 ## What you need
 
 **macOS 26 or later, on Apple silicon.** Both, not either. Apple's container runtime requires
-them, so flotilla does too. There is no Intel build and there will not be one.
+them, so Flotilla does too. There is no Intel build and there will not be one.
 
 **Apple's `container` CLI**, installed separately from
-[apple/container](https://github.com/apple/container). flotilla drives that tool — it does not
+[apple/container](https://github.com/apple/container). Flotilla drives that tool — it does not
 bundle it, does not replace it, and does not install it for you.
 
 That last point is deliberate rather than lazy. Installing `container` needs a privileged package
 install, and an app that silently escalates to install something is an app you cannot audit. If
-the CLI is missing, flotilla says so and points you at Apple's releases.
+the CLI is missing, Flotilla says so and points you at Apple's releases.
 
 **Nothing else.** No account, no sign-in, no telemetry. The app fetches nothing at launch — even
 the wordmark is drawn in SwiftUI rather than loaded as a webfont, because an app that promises no
@@ -35,7 +35,7 @@ open build/Flotilla.app
 stamping — and signs it **ad-hoc**. That is fine for local use. Two consequences worth knowing:
 
 - macOS may **refuse login-item registration** for an ad-hoc-signed bundle. "Launch at login"
-  can therefore fail to stick. That is macOS being correct, not flotilla being broken.
+  can therefore fail to stick. That is macOS being correct, not Flotilla being broken.
 - Gatekeeper will treat it as unsigned software, because it is.
 
 See `RELEASING.md` in the repository for the signed-and-notarised path, which needs a Developer ID

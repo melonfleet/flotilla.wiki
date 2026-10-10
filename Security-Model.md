@@ -1,6 +1,6 @@
 # Security model
 
-flotilla runs commands on your Mac. This page is what stops it running the wrong ones.
+Flotilla runs commands on your Mac. This page is what stops it running the wrong ones.
 
 ## Everything crosses the allowlist
 
@@ -48,7 +48,7 @@ A subtlety worth recording: `build`'s context argument was optional, because the
 working directory. It is now required, because a relative path cannot be checked against absolute
 policy roots anyway.
 
-> flotilla makes **no claim that `MountPolicy` is race-free.** A path checked before a command runs
+> Flotilla makes **no claim that `MountPolicy` is race-free.** A path checked before a command runs
 > can change before the command reads it. It reduces the surface; it is not a sandbox.
 
 ### ExecPolicy — whether an interactive shell grammar is reachable

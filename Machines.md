@@ -6,7 +6,7 @@ If that is a surprise, read **[Machines and containers](Machines-and-Containers)
 everything on this page assumes it. Machines sit under a **Virtualisation** heading because they
 are a different kind of thing from a container, not because containers live in them.
 
-You can ignore this section entirely and use the rest of flotilla normally.
+You can ignore this section entirely and use the rest of Flotilla normally.
 
 Machines get the same shapes as containers: list/cards toggle, state filter, hideable columns, row
 actions, and an embedded detail with **Overview · Shell · Logs · Settings · Inspect**.
@@ -26,7 +26,7 @@ The defaults are **2 cores and 4 GB**.
 
 `container machine create` itself defaults to half the host, which on a well-specified Mac proposes
 something like 6 cores and 32 GB for a scratch VM. Matching the CLI sounded principled and gave
-bad advice, so flotilla proposes something sensible instead. The steppers still reach the full
+bad advice, so Flotilla proposes something sensible instead. The steppers still reach the full
 host if you want it.
 
 ## Row and menu actions
@@ -43,11 +43,11 @@ want when a machine will not come up) and **Timestamps**, then search. See
 
 ## Editing a running machine
 
-You can edit a running machine's settings, and flotilla will save them. **Apply** saves;
+You can edit a running machine's settings, and Flotilla will save them. **Apply** saves;
 **Apply and Restart** saves and cycles the machine so the change takes effect now.
 
 `container machine set` **accepts changes on a running machine** and applies them at next start.
-flotilla therefore says either **"Saved — applies on next start"** or, for a running machine,
+Flotilla therefore says either **"Saved — applies on next start"** or, for a running machine,
 **"Saved — still running on the previous values"**, rather than blocking you or pretending the
 change took effect. An earlier plan was to refuse the edit until you stopped the machine —
 that turned out to be a restriction the CLI does not have, and inventing one to make the UI tidier
@@ -56,7 +56,7 @@ is the wrong trade.
 ## Home-mount escalation
 
 **Mount Home Read-Write** changes the home mount from read-only, which is a real widening of what
-containers on that machine can reach — so flotilla confirms it.
+containers on that machine can reach — so Flotilla confirms it.
 
 Worth knowing if you are reading the code: `machine ls` does not return the home-mount value at
 all, so a guard that compared against it was unreachable for every machine, and the Configuration
@@ -67,4 +67,4 @@ tab displayed "Read-write" for a machine the CLI reported as `ro`. It now reads 
 
 `container machine start` does not exist. Starting is `container machine run`, which — with no
 command — needs a PTY and fails *after* booting the VM. So a zero exit is not proof of anything,
-and flotilla verifies the machine's actual state rather than trusting the exit code.
+and Flotilla verifies the machine's actual state rather than trusting the exit code.

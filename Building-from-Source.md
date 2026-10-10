@@ -7,10 +7,10 @@ Apple silicon, macOS 26, **Swift 6.2 or newer**.
 ```sh
 swift build
 swift test          # 335 tests; uses captured fixtures, does not need `container`
-swift run flotilla
+swift run Flotilla
 ```
 
-There is **no Xcode project**. The app builds as the `flotilla` SwiftPM executable. An Xcode
+There is **no Xcode project**. The app builds as the `Flotilla` SwiftPM executable. An Xcode
 project becomes necessary when app-bundle metadata, signing and distribution need it, and that
 migration is not documented as done because it is not.
 

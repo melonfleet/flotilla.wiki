@@ -32,7 +32,7 @@ shared-data:/data:ro       read-only
 /Users/shared:/host:rw     a host path — subject to the mount policy
 ```
 
-A **named volume** is always allowed; flotilla manages it. A **host path** is a bind mount and is
+A **named volume** is always allowed; Flotilla manages it. A **host path** is a bind mount and is
 governed by the mount policy, which denies host paths by default. See
 [Security model](Security-Model).
 

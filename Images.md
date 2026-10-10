@@ -21,7 +21,7 @@ Give it a reference — `alpine:latest`, `docker.io/library/nginx:alpine`,
 `ghcr.io/example/webapp:1.4.2`, or a digest-pinned `name@sha256:…`. A bare name works; the
 registry and `latest` are filled in the way the CLI fills them in.
 
-Pulls are slow and flotilla expects that: the deadline for a pull is **30 minutes**, not the few
+Pulls are slow and Flotilla expects that: the deadline for a pull is **30 minutes**, not the few
 seconds a list command gets. Progress is reported as the CLI reports it.
 
 ### HTTPS, or HTTP for a development registry
@@ -39,14 +39,14 @@ which is the silent downgrade 1.4.1 got rid of.
 
 **Private registries are not supported yet.** There is no registry-authentication surface, so a
 pull that needs a login will fail with the CLI's own error. If you have already authenticated
-`container` outside flotilla, that credential is what gets used.
+`container` outside Flotilla, that credential is what gets used.
 
 ## Building from a Dockerfile
 
 **Build an image from a Dockerfile…** in the Images toolbar.
 
 You pick a **context directory** with **Choose…**, name the tag — `myapp:latest` is the
-placeholder — and flotilla runs the build. Also on the form:
+placeholder — and Flotilla runs the build. Also on the form:
 
 - **Dockerfile path**, defaulting to `<context>/Dockerfile`.
 - **Target stage**, for a multi-stage Dockerfile. Optional.
@@ -55,11 +55,11 @@ placeholder — and flotilla runs the build. Also on the form:
 
 ### Why the file panel matters
 
-This is the one place flotilla deliberately widens its own security boundary, and it is worth
+This is the one place Flotilla deliberately widens its own security boundary, and it is worth
 understanding because it is the model for how any future exception should look.
 
-flotilla's default mount policy is **deny all host paths**. A build has to read a directory on your
-Mac, so for that one command flotilla builds a CLI scoped to exactly the directory you chose —
+Flotilla's default mount policy is **deny all host paths**. A build has to read a directory on your
+Mac, so for that one command Flotilla builds a CLI scoped to exactly the directory you chose —
 and nothing else.
 
 **The file panel is the authorisation.** You picking the folder *is* the grant. It is narrow,
@@ -99,7 +99,7 @@ row has a **Copy** submenu. All the usual column hiding applies — see
 **Delete** removes one image. **Delete images no container is using** is the prune action — it is
 labelled by what it does rather than as "Prune", because "prune" does not say what will be lost.
 
-flotilla shows you **how many images** will go and asks before doing it. Bulk deletion always
+Flotilla shows you **how many images** will go and asks before doing it. Bulk deletion always
 confirms and that cannot be turned off.
 
 ## Running a container from an image
