@@ -3,33 +3,55 @@
 A **Flotillafile** describes machines and containers in one file. Think Vagrantfile rather than
 Docker Compose.
 
+It is **version 1** of Flotilla's configuration format. Version 2 is the `.flotilla` file, which
+also carries groups, networks, volumes, clusters, hosts and more, and is what Flotilla writes when
+you export; see [Sharing and export](Sharing-and-Export). A Flotillafile still reads, through the
+same door.
+
 ## What the app actually does with one, today
 
-**Import Flotillafile…** is in the **machine create form**, and it is machine-only:
+**File ▸ Import Configuration…** (also in Go To, ⌘K) opens a Flotillafile as readily as a
+`.flotilla` file: the panel accepts both, and the parser tells them apart by `version`. Then:
 
-- It parses and validates the file.
-- It loads the **first machine** into the form's fields.
-- If the file declares more, a banner says what was **left behind** — loading several machines into
-  one form is not possible, and pretending otherwise would lose the rest silently.
-- You still press **Save**, with the validated command preview showing exactly what will run.
+- It parses and validates the **whole** file before showing anything.
+- It shows a **review screen** listing every machine and container the file declares. Nothing is
+  pulled, created or started until you press **Import**.
+- Anything whose name is already taken here is yours to decide, item by item: **Skip** it,
+  **Rename** what the file brings, or, where it can, **Replace** what is here. Replace is
+  destructive, and the final confirmation names everything it will delete.
+- Images the file names are pulled if this Mac does not have them. Machines are created, and
+  containers are **created stopped**, so nothing runs until you start it.
 
-**Containers in the file are not imported.** The format describes them and the parser validates
-them, but no part of the UI consumes them yet. If your file has only containers, the import reports
-*"That Flotillafile declares no machines."*
+The import runs as one job with a line per step. If a step fails, it says which, and what had
+already been built.
 
-That gap is worth knowing before you write a large file expecting it to be applied.
+### The machine form's import is withheld
 
-## It does not run anything
+Earlier builds had **Import Flotillafile…** in the machine create form, which loaded only the first
+machine and left containers behind. That button is **withheld from this release**: the format was
+not settled enough to put in front of testers, and a half-ready import is worse than none. The
+parser and its tests are untouched, so restoring it is a UI change and nothing more. Use **Import
+Configuration…** instead, which reads every machine and every container.
 
-Importing **creates nothing**. Every creation still goes through the same confirmation, the same
-allowlist and the same mount policy as if you had typed it — at Save time, not at import time.
+## It does not run anything by being opened
+
+Opening the file **creates nothing**. Every creation goes through the same allowlist as if you had
+typed it — at Import time, after the review, not when the file is read.
 
 There is no `flotilla up`. A file someone sent you cannot cause anything to happen by being
 opened. The parser also **resolves no paths, reads no other files, and follows no includes or
 URLs**: the file you point at is the entire input.
 
-The file panel does not insist on a particular extension, because the parser takes JSON from
-anywhere and an extension it cannot rely on is not a check.
+The file panel does not insist on a particular extension beyond `.flotilla` or `.json`, because the
+parser takes JSON from anywhere and an extension it cannot rely on is not a check. The version
+inside the file is what counts.
+
+### One difference from version 2 worth knowing
+
+A `.flotilla` file may mount **named volumes only**: a host folder in someone else's file is never
+mounted, and the parser refuses it. A Flotillafile is read by version 1's rules, which allow a host
+path such as `/srv/shared:/host:rw`, and an import on This Mac runs with your own permissions. So
+read a Flotillafile's `volumes` before you import one you did not write.
 
 ## Apple's `container` has no such format
 
@@ -53,7 +75,7 @@ nothing.
       "image": "docker.io/library/nginx:latest",
       "ports": ["8080:80", "127.0.0.1:9000:9000/tcp"],
       "env": ["KEY=VALUE", "DEBUG=1"],
-      "volumes": ["shared-data:/data:ro", "/Users/shared:/host:rw"],
+      "volumes": ["shared-data:/data:ro", "/srv/shared:/host:rw"],
       "cpus": 2,
       "memory": "512M"
     }
@@ -61,7 +83,10 @@ nothing.
 }
 ```
 
-### Machines — the part the app reads
+A version number Flotilla does not know — `3`, say — is refused with the versions it supports,
+rather than read as if it were one of them.
+
+### Machines
 
 | Field | Required | Notes |
 |---|---|---|
@@ -71,18 +96,19 @@ nothing.
 | `memory` | no | e.g. `8G`, `512M` |
 | `homeMount` | no | `ro`, `rw` or `none` — three states, not a boolean, because the CLI has three |
 
-### Containers — parsed and validated, not yet imported
+### Containers
 
 | Field | Required | Notes |
 |---|---|---|
 | `name`, `image` | yes | |
 | `ports` | no | `8080:80`, or `127.0.0.1:9000:9000/tcp` to bind one interface |
 | `env` | no | `KEY=VALUE` |
-| `volumes` | no | named volume or host path; host paths are still subject to the mount policy |
+| `volumes` | no | named volume or host path |
 | `cpus`, `memory` | no | |
 
-Note the format is **narrower than the Run form**, which also offers a **Command** and **Detach
-(run in background)**. Neither has a Flotillafile field.
+Note the format is **narrower than the Run form**, which also offers a **Command**, a **Network**
+and **Detach (run in background)**. None has a Flotillafile field, so an imported container runs
+its image's own entrypoint on the default network. Version 2 carries a command and a network.
 
 ## Validation refuses rather than ignores
 
@@ -109,5 +135,7 @@ Exceeding one gives a clear error naming the limit — *"machines has more entri
 
 ## What it does not cover
 
-No health checks, no restart policies, no dependency ordering, no build steps. It describes
-machines and containers, and that is all.
+No health checks, no restart policies, no dependency ordering, no build steps, no groups and no
+secrets. It describes machines and containers, and that is all. For containers that run together,
+with passwords kept in the Keychain rather than the file, use a group and export it as a
+`.flotilla` file; see [Groups and suggestions](Groups-and-Suggestions).

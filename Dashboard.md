@@ -1,34 +1,91 @@
-# The dashboard
+# Overview
 
-What the whole Mac is doing, top to bottom:
+**Overview** is where Flotilla opens, on an admin and on a host alike. It was called the
+dashboard until the fleet arrived; this page keeps its old file name, `Dashboard`, so existing links
+still work.
 
-- **Pressure** — how much of this Mac is in use, and what it is carrying. The card opens with
-  "5 of 6 containers running · 0 of 2 machines running" and a dot for whether the runtime is
-  reachable, then CPU and memory as percentages of the host on one 0–100 graph. **Range**
-  switches it between **5m**, **15m** and **1h**.
-- **Throughput** and **Resources**, side by side. Throughput is network, disk and container disk
-  as rates; Resources is what exists and what it costs on disk, each row a link to its section.
-- **Utilisation** — a table of **running** containers with their CPU, memory, I/O and PIDs, one
-  line each. Stopped containers are not in it; the table is about what is consuming something
-  right now. It sizes itself to the containers you have, up to eight.
+Overview is the fleet at a glance, and numbers only: is anything wrong, is anything ready to
+update, what does the fleet hold, and which Macs make it up — in that order, top to bottom. The
+per-Mac charts and tables it used to have moved to each Mac's own page under **Hosts**; see
+[Each Mac's page](#each-macs-page) below.
 
-Anything unhealthy is collected under **Needs attention**, above the table.
+## Needs attention
 
-The version sits in the bottom-right corner of the window, the way Docker Desktop's does, level
-with the runtime light on the other side. **Click it and Flotilla asks GitHub whether a newer
-release exists** — a tick means you are on the latest, an arrow means there is one to read about.
+First, in a box of its own: what needs you. **One notice at a time** — a long list made Overview
+unusable. The notice's heading and detail are on the left; on the right, its fix where Flotilla has
+one (**Start**, **Retry**, **Download Kernel**), **Dismiss** where it is allowed, the **‹ 2 of 12 ›**
+arrows, and **All**, which opens [Notifications](Notifications). Errors come first, then the newest.
 
-By default it checks only when clicked. **Settings → Updates → "Check for new releases at
-launch"** makes it run once each time Flotilla starts instead; it ships **off**, because the
-[About](About) page and the README both promise Flotilla reaches nothing on its own unless you
-ask it to. Either way the request carries nothing about you or your Mac, the answer is not
-stored, and it never runs on a timer. The About page reads your setting and says which of the two
-is in force.
+The box has a fixed height, so stepping through notices, or one resolving, never moves the page
+under you. When nothing needs you it says so in one line — "Nothing needs attention on 4 Macs" once
+hosts are paired — with **All Notifications** beside it.
 
-There used to be a **Hosts** band at the top with a single "This Mac" row in it. With one host
-that was a heading, a card and a row to say two numbers, and it pushed everything below it down a
-hundred points — so the numbers moved into Pressure, which is the panel about this machine anyway.
-It comes back as a list when Flotilla can manage more than one host.
+**Errors cannot be dismissed, only dealt with.** Dismissing anything else hides it until it changes.
+
+While `container` is being installed, or is missing, Overview's top line is the setup banner
+instead, the same one This Mac's page has. "Nothing needs attention" under a banner saying
+`container` isn't installed would contradict it, so the box only appears then if something else
+needs you too.
+
+## Get started
+
+A card with the first things to do: **Run a Container…**, **Pull Image…**, **Add Host…** (on an
+admin) and **Try a Suggested Stack…**. It appears once `container` is usable, and stays until you
+close it with the **X** — having containers already does not hide it. Once closed it stays closed.
+
+## Updates
+
+Shown only when there is something to update: hosts running an older Flotilla than This Mac, with
+**Update 2 Hosts Now**, and hosts that can upgrade `container` to the version Flotilla expects, with
+**Upgrade 2 Hosts…** — the count is the real one. One row each, however many hosts. An update is work to do, not a fault, so it lives
+here rather than in Needs attention — a routine rollout used to turn the menu-bar badge red.
+
+Upgrading `container` asks first and says what it will stop: each host downloads Apple's installer,
+its [Flotilla Helper](Flotilla-Helper) installs it after checking it is Apple's, one host at a time,
+and `container` restarts on each. See [Updates](Updates).
+
+## Across all hosts
+
+Four tiles — **Containers** (running of total), **Images**, **Volumes** and **Networks** — each a
+link to its section. The numbers are This Mac's plus what each paired host last reported, so
+"running of 14 · 3 Macs" means across the fleet. Groups, DNS domains, machines and clusters are not
+summed here: they stay This Mac's.
+
+Overview loads every list itself when it opens, rather than showing zeros on a fresh launch, and it
+asks the hosts alongside rather than first — a host slow to answer must not hold This Mac's numbers
+at zero.
+
+## Hosts
+
+A table, one row per Mac: This Mac first, then every paired host, so thirty minis read as well as
+three. The heading says how many are connected. Each row has a coloured dot and its state —
+**connected**, **checking…**, **not answering**, or **container isn't installed** — and the name
+opens that Mac's page under Hosts.
+
+Hideable columns: **Tags**, **Model**, **CPU**, **Memory**, **Disk**, **macOS**, **Flotilla**,
+**`container`** and **Last Check-in**. Memory and Disk are what the Mac has installed — `64 GB`,
+`2 TB` — not how much is in use: this is an overview. Last Check-in is kept through failures, so a
+silent host says since when. Up to ten rows show, then the table scrolls.
+
+## The version in the corner
+
+The Flotilla version and build sit in the bottom-right corner, the way Docker Desktop's does, so
+one glance at a host says whether its update has landed. On an admin Mac **the version is the
+control**: a click is Sparkle's **Check for Updates**. On a host it is a label, and its tooltip says
+the admin updates it.
+
+It used to run Flotilla's own GitHub release lookup instead — a second update mechanism beside
+Sparkle that could disagree with it. That lookup is gone.
+
+## Each Mac's page
+
+**Hosts ▸ a Mac** is the old dashboard's job, for every Mac. Its tabs are **Overview · System ·
+Flotilla · Settings · Updates · Activity**, and its Overview has the Mac's own notices, its **State**,
+**Hardware**, **Running here** counts, **Versions**, the categories you have given it, and **Usage
+now**: CPU, memory used and disk free as it last reported them. See [Hosts](Hosts).
+
+There are no live charts any more, on This Mac either. A host cannot send them, and keeping them on
+one Mac would have made This Mac the one page that differs.
 
 ## The numbers, and why they differ from Activity Monitor
 
@@ -57,12 +114,17 @@ That is a deliberate compromise. Refreshing all five collections every tick woul
 processes a second for state that barely changes; refreshing them only when you look at them meant
 the Activity feed and the sidebar counts were silently wrong until you visited the screen.
 
+Paired hosts are asked for their status every 30 seconds while they answer, and less often while
+they do not, whether or not the window is open — so the menu bar knows when a host stops answering.
+
 ## Activity
 
-A feed of what changed, with **Kind** and **Subject** filters, **Clear filters** when you have set
-both and want out, and drill-down from an entry to the thing it happened to. The same feed appears
-as a collapsible **Recent activity** strip at the bottom of the container and machine sections, so
-you can see what just happened without leaving the list.
+**Activity** has its own place in the sidebar, below Hosts with Logs. It is a feed of what changed,
+with **Subject** and **Kind** filters, **Clear filters** when you have set both and want out, and
+drill-down from an entry to the thing it happened to — the container itself, not just its section.
+Right-click adds **Filter to** that subject and a **Copy** menu. The same feed appears as a
+collapsible **Recent activity** strip at the bottom of each section, so you can see what just
+happened without leaving the list, and each Mac's page has its own Activity tab.
 
 Two kinds of entry end up in it:
 

@@ -4,25 +4,38 @@
 - [Home](Home)
 - [Requirements and install](Requirements-and-Install)
 - [First run](First-Run)
+- [Overview](Dashboard)
 - [Troubleshooting](Troubleshooting)
 
-**Using it**
-- [Machines and containers](Machines-and-Containers)
-- [The dashboard](Dashboard)
-- [Menu bar and window](Menu-Bar-and-Window)
-- [Views and filtering](Views-and-Filtering)
+**Fleet**
+- [Hosts](Hosts)
+- [Notifications](Notifications)
+- [Updates](Updates)
+- [Security model](Security-Model)
+
+**Containers and resources**
 - [Containers](Containers)
+- [Groups and suggestions](Groups-and-Suggestions)
 - [Images](Images)
+- [Registries](Registries)
 - [Volumes and networks](Volumes-and-Networks)
+- [Kubernetes](Kubernetes)
+- [DNS](DNS)
+- [Machines and containers](Machines-and-Containers)
 - [Machines](Machines)
 - [Terminal](Terminal)
 - [Files](Files)
-- [Flotillafile](Flotillafile)
-- [Logs and diagnostics](Logs-and-Diagnostics)
-- [Settings](Settings)
 
-**Understanding it**
-- [Security model](Security-Model)
+**Using Flotilla**
+- [Menu bar and window](Menu-Bar-and-Window)
+- [Views and filtering](Views-and-Filtering)
+- [Logs and diagnostics](Logs-and-Diagnostics)
+- [Sharing and export](Sharing-and-Export)
+- [Flotillafile](Flotillafile)
+- [Settings](Settings)
+- [Flotilla Helper](Flotilla-Helper)
+
+**More**
 - [Building from source](Building-from-Source)
 - [FAQ](FAQ)
 
