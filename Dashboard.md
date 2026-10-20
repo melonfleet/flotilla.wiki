@@ -57,16 +57,19 @@ at zero.
 
 ## Hosts
 
-A list, one row per Mac: This Mac first, then every paired host, so thirty minis read as well as
-three. The heading says how many are connected. Each row has a coloured dot and its state —
-**connected**, **checking…**, **not answering**, or **container isn't installed** — and the name
-opens that Mac's page under Hosts.
+A table, one row per Mac: This Mac first, then every paired host, so thirty minis read as well as
+three. The heading says how many are connected (`2 of 3 connected`). The **Host** column has a
+coloured dot and the Mac's name, which opens that Mac's page under Hosts; the dot's state is
+**connected**, **checking…**, **busy**, **not answering**, **container isn't installed** or
+**runtime unavailable**.
 
-The details kept for each Mac are **Tags**, **Model**, **CPU**, **Memory**, **Disk**, **macOS**,
-**Flotilla**, **`container`** and **Last Check-in**; see [Views and filtering](Views-and-Filtering)
-for how rows work. Memory and Disk are what the Mac has installed — `64 GB`,
-`2 TB` — not how much is in use: this is an overview. Last Check-in is kept through failures, so a
-silent host says since when. Up to ten rows show, then the list scrolls.
+The other columns are **Tags**, **Model**, **CPU**, **Memory**, **Disk**, **macOS**, **Flotilla**,
+**`container`** and **Last Check-in**. The **Columns** button at the table's top right (*Show or hide
+columns*) lists them with a checkbox each; every column but Host can be hidden, and the choice is kept
+per window across launches. See [Views and filtering](Views-and-Filtering) for how rows work. Memory
+and Disk are what the Mac has installed — `64 GB`, `2 TB` — not how much is in use: this is an
+overview. Last Check-in is kept through failures, so a silent host says since when. Up to ten rows
+show, then the table scrolls.
 
 ## The version in the status bar
 
