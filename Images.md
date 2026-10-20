@@ -4,7 +4,7 @@ Everything you can do with images lives in the **Images** section: pull them, bu
 Dockerfile, browse Docker Hub, tag them, delete them, prune the unused ones, send them to other
 Macs, and run a container from one.
 
-Once you have paired a host, the list includes each host's images, with a **Host** column and a
+Once you have paired a host, the list includes each host's images, with a host chip on the row and a
 **Host** filter. The same image on two Macs is two rows, because it is two copies.
 
 ## Getting an image: one form, two sources
@@ -176,8 +176,7 @@ volumes and networks — are not offered for images.)
 
 ## Filtering a long image list
 
-The columns are **Tag**, **Platform**, **Digest**, **Size**, **Created** and **Host**, and any of
-them can be hidden. A **platform** filter appears once you have images for more than one
+A row carries the **Tag**, **Platform**, **Digest**, **Size**, **Created** and **Host**. A **platform** filter appears once you have images for more than one
 architecture — it earns its place exactly when an amd64 or multi-arch image lands, because those are
 the ones that will run under emulation or not at all. The row has a **Copy** submenu: **Reference**,
 **Repository**, **Tag**, **Digest**, and **Host** for a host's image. See

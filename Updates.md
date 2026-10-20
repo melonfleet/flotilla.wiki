@@ -85,7 +85,7 @@ so the [Flotilla Helper](Flotilla-Helper) makes the swap after checking it all a
   bad build never reaches the whole fleet.
 - **Update N Hosts Now** in the same menu, or **Update 2 Hosts Now** on Overview, does the same
   regardless of the setting.
-- **Update** in a host's Flotilla column, or **Update Now** on its page's Updates tab, updates one.
+- **Update** on a host's row, where its Flotilla version shows, or **Update Now** on its page's Updates tab, updates one.
 
 After sending, the admin waits up to **four minutes** for the host to come back on the new build. If it
 does not, the update counts as failed, and a red notice with **Retry** says why. A failure is not

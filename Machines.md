@@ -8,8 +8,9 @@ are a different kind of thing from a container, not because containers live in t
 
 You can ignore this section entirely and use the rest of Flotilla normally.
 
-Machines get the same shapes as containers: list/cards toggle, state filter, hideable columns, row
-actions, and an embedded detail with **Overview · Shell · Logs · Settings · Inspect**.
+Machines list the same way containers do: rows with a checkbox, a Sort menu, a state filter, a hover
+action and **⋮**, with the selected machine's page beside the list: **Overview · Shell · Logs ·
+Settings · Inspect**. See [Views and filtering](Views-and-Filtering).
 
 ## Which images actually boot — read this before creating one
 

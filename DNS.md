@@ -9,7 +9,7 @@ reach:
   `web.mini.fleet.internal`.
 - **Names across Macs** — every Mac able to look up the other Macs' containers by those names.
 
-With hosts paired, the table has a **Host** column and filter, and the form has **Create on**.
+With hosts paired, the list has a host chip on each row and a **Host** filter, and the form has **Create on**.
 
 ## Why a domain has two halves
 

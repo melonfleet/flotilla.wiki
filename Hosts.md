@@ -15,10 +15,13 @@ state: **connected**; **`container` stopped**, in amber, when its Flotilla answe
 not running; **not answering**; or **waiting for approval**, when it asked to join with your
 enrolment key.
 
-The filter offers **All**, **Connected**, **Waiting for approval** and **Needs attention**. Columns
-include **Containers**, **Machines**, **Model**, **macOS**, **`container`** and **Flotilla**, with a
+The filter offers **All**, **Connected**, **Waiting for approval** and **Needs attention**. A row
+shows **Containers**, **Machines**, **Model**, **macOS**, **`container`** and **Flotilla**, with a
 mark where a version differs from This Mac's. Every Mac carries a built-in tag — **This Mac**,
 **Admin** or **Host** — beside your own.
+
+Rows have a checkbox, a Sort menu, a hover action and **⋮**, and the selected Mac's page sits beside the
+list; see [Views and filtering](Views-and-Filtering).
 
 **Group By** arranges the list by **Subnet**, or by categories you define — **Site**, **Rack**,
 **VLAN** — with **Edit Categories…** to manage them. Categories stay on this admin; the host is not

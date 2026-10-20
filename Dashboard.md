@@ -57,15 +57,16 @@ at zero.
 
 ## Hosts
 
-A table, one row per Mac: This Mac first, then every paired host, so thirty minis read as well as
+A list, one row per Mac: This Mac first, then every paired host, so thirty minis read as well as
 three. The heading says how many are connected. Each row has a coloured dot and its state —
 **connected**, **checking…**, **not answering**, or **container isn't installed** — and the name
 opens that Mac's page under Hosts.
 
-Hideable columns: **Tags**, **Model**, **CPU**, **Memory**, **Disk**, **macOS**, **Flotilla**,
-**`container`** and **Last Check-in**. Memory and Disk are what the Mac has installed — `64 GB`,
+The details kept for each Mac are **Tags**, **Model**, **CPU**, **Memory**, **Disk**, **macOS**,
+**Flotilla**, **`container`** and **Last Check-in**; see [Views and filtering](Views-and-Filtering)
+for how rows work. Memory and Disk are what the Mac has installed — `64 GB`,
 `2 TB` — not how much is in use: this is an overview. Last Check-in is kept through failures, so a
-silent host says since when. Up to ten rows show, then the table scrolls.
+silent host says since when. Up to ten rows show, then the list scrolls.
 
 ## The version in the status bar
 

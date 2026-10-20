@@ -87,7 +87,7 @@ that only looks as if it works.
 **Stop** goes up the list, bottom to top, so an app stops before its database.
 
 The group's running state is **never stored**. It is worked out from the live container list each
-time, so it stays right when someone stops a member from the table, the menu bar or Terminal.
+time, so it stays right when someone stops a member from the list, the menu bar or Terminal.
 
 ### Passwords
 

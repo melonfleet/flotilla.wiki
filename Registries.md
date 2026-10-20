@@ -1,9 +1,10 @@
 # Registries
 
 **Registries** sits in the sidebar under Images. It lists where images come from and which of them
-this Mac is signed in to. It used to be a tab in Settings; it is a section now, with the same table
-as every other: list and cards, search, filter, sortable columns, row menus, multi-select, tags and
-the activity band.
+this Mac is signed in to. It used to be a tab in Settings; it is a section now, with the same list
+as every other: rows with a checkbox, Sort, filter, a hover action and **⋮**, multi-select, tags and
+the activity band, and the selected registry's page beside the list. See
+[Views and filtering](Views-and-Filtering).
 
 ## A convenience, not a limit
 
@@ -12,7 +13,7 @@ distribution API, and the host at the front of the image reference decides where
 from: `ghcr.io/owner/app` comes from GHCR, whatever is in this list.
 
 So the list is there to save you remembering hostnames and sign-in rules. It never restricts what
-you can pull, and the empty state and column help say so. You can pull from a registry that is not
+you can pull, and the empty state and help text say so. You can pull from a registry that is not
 listed, and Flotilla will still show it if this Mac is signed in to it.
 
 ## The list
@@ -23,13 +24,13 @@ account: Docker Hub, GHCR, Quay, Microsoft Artifact Registry, Amazon ECR Public,
 Chainguard, GitLab, Red Hat Registry and Red Hat (no sign-in). Nothing from the catalogue is in your
 list until you add it.
 
-Columns: **Name**, **Tags**, **Server**, **Sign-in**, **Status** and **Type**.
+A row shows the registry's **Name** and **Tags**, with its **Server**, **Sign-in**, **Status** and **Type**.
 
 - **Sign-in** says whether that registry needs an account: **Not needed** (Microsoft and Kubernetes
   have no accounts at all), **Optional** (public images pull without one; signing in mainly raises
   your rate limit) or **Required** (Red Hat Registry serves nothing anonymously).
 - **Status** says whether this Mac is signed in, and as whom. It comes from `container registry
-  list`, so it needs `container` running. When it is not, one line above the table says the sign-in
+  list`, so it needs `container` running. When it is not, one line above the list says the sign-in
   status is unknown, rather than every row claiming "Not signed in" about a Keychain nobody checked.
 
 Badges beside a name:

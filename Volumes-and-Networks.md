@@ -1,14 +1,15 @@
 # Volumes and networks
 
 Both sit with **Containers** in the sidebar, because that is what they are for. Both get the same
-shapes as every other section: table or cards, hideable columns, filter, search and row actions.
+list as every other section: rows with a checkbox, Sort, filter, a hover action and **⋮**, and the
+selected item's page beside the list. See [Views and filtering](Views-and-Filtering).
 
 Each has a detail screen of its own — **Details…** on the row, or **Inspect** to go straight to the
 authoritative record, with the options, labels and addressing the runtime actually holds rather than
-the columns the table chose to show. Both also have a **Copy** submenu on the row.
+the summary the row shows. Both also have a **Copy** submenu on the row.
 
-Once a host is paired, both lists include each host's volumes and networks, with a **Host** column
-and filter, and the create forms gain **Create on**. A volume or a network **belongs to one Mac**:
+Once a host is paired, both lists include each host's volumes and networks, with a host chip on
+the row and a **Host** filter, and the create forms gain **Create on**. A volume or a network **belongs to one Mac**:
 a container mounts the volumes on its own Mac, and the same network name on two Macs is two
 separate private networks.
 
@@ -21,7 +22,7 @@ writes disappears when it is removed.
 **Name**, and the name is validated as an identifier before anything runs. The rest is optional:
 
 - **Size**, a number with an optional K, M or G suffix. Left empty, the driver provisions 512 GiB as
-  a sparse image. It does not consume that — but it is what the Size column reports, which is why
+  a sparse image. It does not consume that — but it is what the size reports, which is why
   an untouched volume looks alarming in the list.
 - **Labels** and **Driver options**, up to eight each, as `key=value`. Nothing reads labels but you
   and whatever you script; what driver options mean is the driver's business.
@@ -130,7 +131,7 @@ moves. The built-in network has no Push.
 A pushed network does not take This Mac's subnet. Every Mac in the fleet is given its own **/20
 from `10.240.0.0/12`** — room for 256 Macs with sixteen `/24` networks each — and a pushed network
 gets the first free `/24` in that host's block, shown per host in the push form's **Subnet**
-column.
+list.
 
 Networks of the same name on two Macs are separate private networks. Giving each Mac its own range
 keeps them from ever overlapping, which letting each runtime choose cannot promise. A block is never
@@ -140,9 +141,9 @@ Mac already uses. When a host's sixteen are taken, the push says no free subnet 
 Flotilla does not join those networks together. **Not yet:** tunnels and an overlay network
 between Macs are planned for 2.0.
 
-### Columns and filters
+### Details and filters
 
-Networks filter by **built-in or user-defined** and can show **Mode**, **Subnet**, **Gateway** and
-**Created**. Volumes can show **Format**, **Driver**, **Capacity** and **Created**. Both have
+Networks filter by **built-in or user-defined** and carry **Mode**, **Subnet**, **Gateway** and
+**Created**. Volumes carry **Format**, **Driver**, **Capacity** and **Created**. Both have
 **Tags**, **Host** and **On hosts** — the last on This Mac's rows, saying how many of the hosts that
-answered have one of the same name. All are hideable like any other column.
+answered have one of the same name.
