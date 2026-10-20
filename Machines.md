@@ -63,6 +63,20 @@ all, so a guard that compared against it was unreachable for every machine, and 
 tab displayed "Read-write" for a machine the CLI reported as `ro`. It now reads the value from
 `inspect` and fails closed when it is absent.
 
+## Package updates
+
+A running machine's Overview has a **Package updates** card. **Check for Updates** lists the
+packages that have a newer version, with the installed and available versions. It works on **Alpine**
+(`apk`) and **AlmaLinux** (`dnf`). Other machines say that checks are not supported.
+
+- It only **checks**. Installing is up to you, in the machine's shell.
+- It runs one fixed command in the machine, through the machine's own shell. It works with
+  `container` 1.5.0.
+- It never runs by itself. Only the button does.
+- **A check can start a machine that was just stopped.** `container` runs the command by booting the
+  machine, and nothing can stop that. The page says so.
+- The machine has to be running. Start it first.
+
 ## Start reporting success when it failed
 
 `container machine start` does not exist. Starting is `container machine run`, which — with no

@@ -33,6 +33,7 @@
 - [Sharing and export](Sharing-and-Export)
 - [Flotillafile](Flotillafile)
 - [Settings](Settings)
+- [Greta](Greta)
 - [Flotilla Helper](Flotilla-Helper)
 
 **More**

@@ -117,7 +117,7 @@ cannot send it as a command.
 
 ### What the host's owner keeps
 
-The host's own switches decide, in **Settings ▸ Host Mode**, and a peer cannot change them:
+The host's own switches decide, in **Settings ▸ Hosts and Fleet**, and a peer cannot change them:
 
 - **Let its admin start and stop `container`.** Off, the call is refused, and the admin sees that
   `container` is stopped but cannot start it.

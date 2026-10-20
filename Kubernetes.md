@@ -62,8 +62,8 @@ its single node, so there is no cluster-to-node hierarchy to draw.
 - **Remove the cluster when it stops** — `--rm`. Useful for a throwaway cluster; wrong for one you
   mean to keep.
 
-On This Mac, creating streams `container`'s own progress lines into a panel, and takes several
-minutes. It has **no Cancel**, deliberately: a create stopped half way leaves a VM and a kubeconfig
+On This Mac, creating streams `container`'s own progress lines into its task in
+[Tasks](Menu-Bar-and-Window#tasks), and takes several minutes. It returns you to the list at once. The task has **no Stop**, deliberately: a create stopped half way leaves a VM and a kubeconfig
 entry behind, and `k8s delete` wants a cluster that finished being made. A Cancel that produced that
 would be worse than none.
 

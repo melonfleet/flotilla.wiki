@@ -2,7 +2,8 @@
 
 A **group** is a saved, ordered set of containers that start and stop together — an app and its
 database, say. **Suggestions** are ready-made starting points: whole stacks created as groups, and
-single volumes, networks, machines, clusters and DNS domains that fill in a form for you.
+single apps, volumes, networks, machines, clusters and DNS domains that fill in a form for you. They
+are covered [below](#suggestions).
 
 ## Groups
 
@@ -15,11 +16,18 @@ A group is **a remembered form submission, not an orchestrator**. Starting one i
 `container run` for each member that the Run form would issue for one container, through the same
 allowlist. It adds no new command to what Flotilla may run.
 
-So there are **no health checks** — nothing keeps watching after the last command returns — and
-**no restart policy**, because Flotilla cannot reliably observe that a container failed. There is
-**no `docker-compose.yml` import** either: a Compose file describes dependencies, health checks and
+So **a group has no health checks and no restart policy of its own** — nothing keeps watching
+the group after the last command returns. Its only wait is the
+[readiness port](#start-stop-and-readiness) during a Start you asked for. There is no
+`docker-compose.yml` import either: a Compose file describes dependencies, health checks and
 scaling, none of which a group honours, and quietly dropping most of its meaning would promise more
-than Flotilla does. Groups run on This Mac.
+than Flotilla does. Groups and stacks can run on any host.
+
+**A member is still a container, and a container can have a policy.** Open a member's page and set
+**Restart and health** on its Overview. It applies to that container alone, and the group does not
+know about it. A group's **Stop** counts as a deliberate stop, so it is not undone. See
+[Containers](Containers#restart-policy-and-health-checks). Flotilla cannot tell a crash from a clean
+exit, so the restart choice is *if it stops unexpectedly*, not *on failure*.
 
 ### New Group
 
@@ -35,6 +43,26 @@ running: a group is Flotilla's own record until it is started.
   required here: a group finds what it started by name, and an unnamed container gets a random one
   the group could never find again. A name another group uses is refused, since two groups each
   owning a `db` could never both run.
+
+**Add Service** opens a picker first. Choose from:
+
+- the library's single-container suggestions;
+- the images on this Mac;
+- **Blank Service**, for an empty form.
+
+A matching recipe fills in ports, environment and volumes. It matches only the same major version of
+the image: PostgreSQL 17 does not get PostgreSQL 18's settings, and an image with no version tag, such
+as `latest`, gets none.
+
+Pick one for a form that is already filled in. Pick several to add them straight to the group, each
+with its own name, a free host port and its own password. Leaving the picker, or choosing Blank
+Service, cancels an add that is still preparing, so it can't add anything afterwards.
+
+A service needs a host port that is a real port mapping. A pick with no free port is refused, with a
+message saying which services need one, rather than saved and failing at Start. A group saved earlier
+with a bad port is not lost: Flotilla keeps the service, drops that port and flags it. The flag shows
+in the Containers list, on the group's page and in its form. **Start** will not create that service
+until you choose a host port, or choose **Keep Without It** to keep it with no published port.
 
 The **Volumes** field warns that a fresh named volume is owned by root, so an image that runs as a
 non-root user and does not fix that itself — Redis is one — fails to write to it, and stops.
@@ -78,9 +106,47 @@ left out.
 
 ## Suggestions
 
+**Suggestions** is one section in the sidebar, under Overview. It has tabs:
+**All · Apps · Stacks · Volumes · Networks · Domains · Machines · Clusters**. Each tab shows how many
+suggestions match your search. There is no Images or Registries tab.
+
+It is a split view, like the other lists: the suggestions on the left, the selected one's details on
+the right. Tick several for a summary. Search finds suggestions by name, category, image and licence.
+
+Apps and stacks come from the suggestions library, which Flotilla checks daily (see
+[Updates](Updates)). Volumes, networks, domains, machines and clusters come from suggestions built
+into Flotilla.
+
+Other ways in:
+
+- The search box (⌘K) finds suggestions of every kind from any page. Choosing one opens Suggestions
+  on its tab with the row selected. It never creates anything. A tab with no match offers **Show all
+  matches**.
+- **+ ▸ Suggestions…** in Containers, Volumes, Networks, DNS, Machines and Kubernetes, the "start
+  from a suggestion" links in empty lists, and **File ▸ Suggestions** all open the matching tab.
+
+### Using one
+
+**Use…** opens the form for that kind, full width and already filled in: Run, the stack form, New
+Volume, New Network, New DNS Domain, New Machine or New Cluster. The filled-in values do not count
+as unsaved changes, so leaving without editing asks nothing. **Nothing is created until you press
+the form's main action** (▶ or ✓).
+
+Close or finish a form, or visit another section, and you come back to the same tab, search,
+category, selection and Mac.
+
+Tick several apps or stacks and use them in turn, one form each, marked "1 of N", with **Skip** under
+**⋯**. If two want the same port, the later one gets a free port. Volumes, networks, domains, machines
+and clusters are used one at a time.
+
+A name already taken moves on to `-2`, `-3`, and so on. A DNS domain does not: a domain that exists is
+the same domain, and the form says so.
+
+The library's logos appear beside each suggestion, and on Containers and Images made from one.
+Machines and registries show their distribution's or registry's logo when the library has it.
+
 ### Stacks
 
-**+ ▸ Suggestions…** in Containers, the empty Containers list, or **File ▸ Suggestions ▸ Stacks…**.
 Five, each pinned to versions pulled and tested before release:
 
 - **PostgreSQL + pgAdmin**
@@ -89,7 +155,7 @@ Five, each pinned to versions pulled and tested before release:
 - **MySQL + phpMyAdmin**
 - **Prometheus + Grafana**
 
-**Use…** opens a short form where every field has a working default, so **Create** works untouched:
+The stack form has a working default in every field, so **▶** works untouched:
 
 - **Name** — the start of everything it makes: `blog` gives `blog-db`, `blog-site`, `blog-db-data`
   and `blog-net`.
@@ -106,25 +172,36 @@ The rail shows what it **will create** and which images it **pulls first**. The 
 ready to start from its row in Containers, with **Getting started** notes on the group's screen, such
 as which account to sign in to pgAdmin with.
 
-Volumes are used only where the image fixes their ownership itself. pgAdmin, Grafana, Prometheus,
-RedisInsight and Redis cannot write to a fresh root-owned volume, so their state lives in the
-container: it survives Stop and Start, but not Delete. Where a licence is not a permissive one —
-Redis and RedisInsight — the form says so.
+Where a recipe asks, a fresh volume is set up so an image that does not run as root can write to it.
+This happens only on a volume Flotilla has just created. It refuses a volume that already has data.
+pgAdmin, Grafana, Prometheus, RedisInsight and Redis keep their state in the container instead: it
+survives Stop and Start, but not Delete. Where a licence is not a permissive one — Redis and
+RedisInsight — the form says so.
 
 ### Everything else
-
-Volumes, Networks, Machines, Kubernetes and DNS each have **+ ▸ Suggestions…**, also under **File ▸
-Suggestions**. Their **Use…** fills in that section's ordinary form, which you check and save as if
-you had typed it:
 
 - **Volumes** — PostgreSQL, MySQL or MariaDB and MongoDB data, each showing the path where the image
   expects it, because a volume mounted at the wrong path stores nothing.
 - **Networks** — an application network, a frontend tier and a host-only backend.
+- **Domains** — `test` and `internal` for container names, and `host.container.internal` as a host
+  alias.
 - **Machines** — Alpine, AlmaLinux 9 and AlmaLinux 10, each booted on `container` 1.5.0 before
-  release. Stock Ubuntu and Debian cannot be machines: Apple needs `/sbin/init` in the image.
-- **Kubernetes** — Starter (2 CPUs, 2 GB), Standard (4 CPUs, 8 GB) and Disposable, which is removed
+  release. Stock Ubuntu and Debian cannot be machines: Apple needs `/sbin/init` in the image. A machine
+  can be made from a suggestion on This Mac only.
+- **Clusters** — Starter (2 CPUs, 2 GB), Standard (4 CPUs, 8 GB) and Disposable, which is removed
   when it stops.
-- **DNS** — `test` and `internal` for container names, and `host.container.internal` as a host alias.
 
-A name already taken moves on to `-2`, `-3`, and so on. A DNS domain does not: a domain that exists is
-the same domain, and the form says so.
+## Vulnerability reports
+
+The library is scanned for known vulnerabilities once a day, in the cloud. Flotilla downloads the
+report, checks its signature, and matches it against your images **on your Mac**. Nothing about your
+Mac, your images or their names is sent.
+
+Findings show on an image's page and on the page of a container made from it, in a **Vulnerabilities**
+card, and as a chip on image rows. They list critical and high findings, and say which have a fix in a
+newer version. To fix one, use a newer image: updating packages inside a container does not change
+the image, and is lost when the container is recreated.
+
+Reports are advice. They never stop, pull, rebuild or restart anything. They cover the library's
+images only. An image you built or pulled from elsewhere has no card, which does not mean it has no
+vulnerabilities.

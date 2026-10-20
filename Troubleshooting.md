@@ -30,7 +30,7 @@ Two causes, and Flotilla names both:
   kernel is downloaded. Use **Download Kernel** in the banner.
 - **The service is an older build than the CLI.** Upgrading `container` without restarting its
   service leaves `run` failing with *no available interface strategy for network default*. Flotilla
-  shows both builds; **Restart Container System** in the sidebar's bottom band fixes it.
+  shows both builds; **Restart Container System**, in the menu on the status bar's container dot, fixes it.
 
 See [First run](First-Run) for every state the preflight tells apart.
 
@@ -136,7 +136,7 @@ that already had Flotilla keeps the style it had — and lets you change it at a
 
 ### A new host does not appear
 
-Open Flotilla on the host, check it is set to **Host** in **Settings ▸ Host Mode**, and answer
+Open Flotilla on the host, check it is set to **Host** in **Settings ▸ Hosts and Fleet**, and answer
 macOS's **local network** prompt. If it was denied, turn Flotilla on in **System Settings ▸ Privacy &
 Security ▸ Local Network** and reopen the app. Neither a configuration profile nor MDM can grant this,
 so even a managed host needs that one click.

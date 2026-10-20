@@ -67,12 +67,12 @@ Hideable columns: **Tags**, **Model**, **CPU**, **Memory**, **Disk**, **macOS**,
 `2 TB` — not how much is in use: this is an overview. Last Check-in is kept through failures, so a
 silent host says since when. Up to ten rows show, then the table scrolls.
 
-## The version in the corner
+## The version in the status bar
 
-The Flotilla version and build sit in the bottom-right corner, the way Docker Desktop's does, so
-one glance at a host says whether its update has landed. On an admin Mac **the version is the
-control**: a click is Sparkle's **Check for Updates**. On a host it is a label, and its tooltip says
-the admin updates it.
+The Flotilla version sits in the status bar at the bottom left, so one glance at a host says whether
+its update has landed. On an admin Mac **the version is a menu**: it has Sparkle's **Check for
+Updates…**, the update channel, and the fleet's updates. On a host the menu says the admin updates
+it. See [Menu bar and window](Menu-Bar-and-Window#the-status-bar).
 
 It used to run Flotilla's own GitHub release lookup instead — a second update mechanism beside
 Sparkle that could disagree with it. That lookup is gone.
@@ -122,9 +122,8 @@ they do not, whether or not the window is open — so the menu bar knows when a 
 **Activity** has its own place in the sidebar, below Hosts with Logs. It is a feed of what changed,
 with **Subject** and **Kind** filters, **Clear filters** when you have set both and want out, and
 drill-down from an entry to the thing it happened to — the container itself, not just its section.
-Right-click adds **Filter to** that subject and a **Copy** menu. The same feed appears as a
-collapsible **Recent activity** strip at the bottom of each section, so you can see what just
-happened without leaving the list, and each Mac's page has its own Activity tab.
+Right-click adds **Filter to** that subject and a **Copy** menu. Each Mac's page has
+its own Activity tab. Jobs you have just started are in [Tasks](Menu-Bar-and-Window#tasks).
 
 Two kinds of entry end up in it:
 

@@ -1,6 +1,7 @@
 # Settings
 
-Six tabs: **General · Resources · Tags · Host Mode · Updates · Advanced**.
+Settings has a sidebar of sections, each with an icon tile: **General · Appearance · Updates · Hosts
+and Fleet · Resources · Tags · Notifications · Greta**, then **Advanced** and **About** below a line.
 
 Settings is not a separate window. It opens inside the main window, from the gear at the right of
 the window bar or **Flotilla ▸ Settings…** (⌘,), so it works the same way after the window has been
@@ -27,7 +28,7 @@ survived a relaunch, and changed nothing. That is worse than a missing feature, 
 claim the feature exists. It is now enforced mechanically: `Scripts/check-settings-consumers.sh`
 **fails the build** if a setting marked available has no code reading it.
 
-The Updates and Host Mode tabs used to be rows of disabled controls saying "arrives in Phase 2".
+The Updates and Hosts and Fleet sections used to be rows of disabled controls saying "arrives in Phase 2".
 Both are live now, which is why they are documented below rather than listed as placeholders.
 
 ## General
@@ -50,7 +51,7 @@ hidden — so a configuration profile cannot set a dark theme that has no dark f
 
 ### Notifications
 
-The same General tab has a **Notifications** group, one switch per kind of notification. **Errors**
+The **Notifications** section has one switch per kind of notification. **Errors**
 is always on and its switch is locked. See [Notifications](Notifications) for every category and
 what each one sends.
 
@@ -83,7 +84,9 @@ so tagging something changes nothing about how it runs.
 fail, and a sweep on every refresh would throw your tags away the first time it did. **Clean Up**
 forgets tags on things that no longer exist, when you ask for it.
 
-## Host Mode
+## Hosts and Fleet
+
+This section was called Host Mode.
 
 Choose this Mac's role in **Use this Mac as**: **Admin** or **Host**. Both run their own containers
 — "host" only means another Mac may manage this one. The old combined role is retired; a stored or
@@ -123,6 +126,10 @@ On an admin Mac, the four Sparkle settings:
 **These are handed to Sparkle only once you or a profile has set them.** Flotilla promises no
 phone-home, and an automatic check reaches GitHub, so it is consent rather than a default: left
 alone, Sparkle asks once, on the second launch, whether to check by itself.
+
+The **Suggestions library** group has **Check for new suggestions daily**, on by default, and says
+which library version you have. That daily check also fetches the vulnerability report. See
+[Updates](Updates#the-suggestions-library-and-vulnerability-reports).
 
 A host is updated by its admin and never checks for itself. **Update Hosts Automatically**, in the
 Hosts section's update menu, is on by default and rolls updates out one host at a time. See
@@ -190,15 +197,30 @@ Items**.
 **This can be refused for an ad-hoc-signed build**, which is what `Scripts/make-app.sh` produces.
 See [Troubleshooting](Troubleshooting).
 
+## Greta
+
+**Turn on Greta** switches Greta on or off, and **Greta's look** picks her face. See [Greta](Greta).
+
 ## Support bundle and About
 
-The **Diagnostics** group in Advanced has **Create…** for the support bundle and **Show** for
-**About Flotilla**. The bundle is also in the **Help** menu. It shows every file before you save it,
-and nothing is uploaded. See [Logs and diagnostics](Logs-and-Diagnostics).
+The **Diagnostics** group in Advanced has **Create…** for the support bundle. The bundle is also in
+the **Help** menu. It shows every file before you save it, and nothing is uploaded. See
+[Logs and diagnostics](Logs-and-Diagnostics).
 
-About lists every place Flotilla can reach on the network and when: Sparkle (on an admin Mac),
-Docker Hub search (only when you open it), the registries `container` pulls from, and Macs you have
-paired.
+### About
+
+**Settings ▸ About** is where About Flotilla lives. **Flotilla ▸ About Flotilla** and the menu-bar
+item open it. It is a pane, not a window with a red dot, so it needs no button to close. It shows:
+
+- The version, the build, and the `container` version it was tested with: for example "Version
+  1.5.0-beta.5 (build number) · Tested with container 1.5.0".
+- Links to Flotilla on GitHub, the releases, Apple's `container` and melonfleet.dev.
+- **Network destinations**: every place Flotilla can reach on the network, and when. That is Sparkle
+  (on an admin Mac), the suggestions library and vulnerability reports, Docker Hub search (only when
+  you open it), the registries `container` pulls from, speech recognition's one download from Apple
+  (only when you click Download), and Macs you have paired. There is no analytics, no account and
+  no licence check.
+- What is **stored locally**, the licences, and the logos' notices.
 
 ## Where settings live
 

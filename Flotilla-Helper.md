@@ -1,6 +1,6 @@
 # Flotilla Helper
 
-The **Flotilla Helper** is Flotilla's one background helper that runs as root, for the few jobs macOS
+The **Flotilla Helper** is Flotilla's one background service that runs as root, for the few jobs macOS
 lets only an administrator do. It is optional on the Mac you sit at, where those jobs can ask for your
 password instead. On a host, where nobody is there to type a password, it is what makes those jobs
 possible at all.
@@ -51,22 +51,36 @@ secure. The limit that matters is the short, typed list above, not the number of
 
 ## Turning it on
 
-**Settings ▸ Advanced ▸ Flotilla Helper**:
+The Helper is a **background service**. A signed copy of Flotilla **registers it by itself at
+launch**, so there is nothing to install. macOS then asks you to approve it once, in **System
+Settings ▸ General ▸ Login Items & Extensions**, where you switch Flotilla on. Approval happens in
+System Settings, which tells Flotilla nothing, so the status is read again whenever you come back to
+Flotilla.
 
-| Status | What it means | Buttons |
+**Remove** it and Flotilla leaves it removed. It does not register again until you press **Install**.
+An unsigned copy of Flotilla, such as a development build, never registers it.
+
+### Its state
+
+The **Helper** item in the [status bar](Menu-Bar-and-Window#the-status-bar) shows the real state with
+a dot. Click it for the state and the buttons. The same state, with the same buttons, is in
+**Settings ▸ Advanced ▸ Flotilla Helper**.
+
+| State | What it means | Buttons |
 |---|---|---|
-| **Not installed** | DNS changes on this Mac ask for an administrator password. A host cannot do the Helper's jobs. | **Install…** |
-| **Waiting for your approval** | Installed, but macOS runs nothing as root until you switch it on. | **Open Login Items…**, **Remove** |
-| **On** | DNS changes no longer ask for a password; Flotilla asks you to confirm each one instead. | **Remove** |
-| **Not available in this build** | Only a Developer ID signed copy of Flotilla can use the Helper. | — |
+| **Not installed** | DNS changes on this Mac ask for an administrator password. A host cannot do the Helper's jobs. | **Install** |
+| **Needs your approval** | Registered, but macOS runs nothing as root until you switch it on. | **Open Login Items…**, **Remove** |
+| **Checking…** | Asking the Helper for its version. | — |
+| **Approved but not answering** | macOS has it switched on, but it is not replying. | **Restart**, **Reinstall**, **Remove** |
+| **Out of date** | The running copy is older than this Flotilla needs. | **Restart**, **Remove** |
+| **Running (version N)** | Working. DNS changes no longer ask for a password; Flotilla asks you to confirm each one instead. | **Restart**, **Remove** |
+| **Not available in this build** | Only a Developer ID signed copy of Flotilla can use the Helper. The item is hidden. | — |
 
-**Install…** registers it, and macOS lists it in **System Settings ▸ General ▸ Login Items &
-Extensions**, where you switch Flotilla on. Approval happens in System Settings, which tells Flotilla
-nothing, so the status is read again whenever you come back to Flotilla.
+**Restart** starts a fresh copy. **Reinstall** removes the registration and makes it again, and macOS
+may ask you to approve it again. **Remove** unregisters it, and DNS changes go back to the password
+prompt.
 
-**Remove** unregisters it, and DNS changes go back to the password prompt.
-
-On a **host**, its owner turns it on there, once. After that the admin can make DNS changes and
+On a **host**, its owner approves it there, once. After that the admin can make DNS changes and
 `container` installs on that host, and the host's **Install and upgrade container by itself** setting
 can do its work. An admin trying to change a host whose Helper is off is told why — not installed,
 waiting for approval, or an unsigned copy — rather than shown a password prompt nobody is there to

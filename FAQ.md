@@ -2,7 +2,7 @@
 
 ### Where is the download?
 
-On [GitHub Releases](https://github.com/melonfleet/flotilla/releases). Flotilla 1.5.0.0 is in beta,
+On [GitHub Releases](https://github.com/melonfleet/flotilla/releases). Flotilla 1.5.0-beta.5 is in beta,
 and each release is signed with Developer ID and notarised, as a DMG, a `.pkg` for MDM and scripted
 installs, and a zip and a tarball of the same app. After the first install an admin Mac updates
 itself. See [Requirements and install](Requirements-and-Install), or
@@ -113,7 +113,7 @@ not request a font from a CDN.
 It does reach the network for reasons you can name: on an admin Mac, Sparkle reads Flotilla's update
 feed, and asks once before it does so by itself; Docker Hub is asked when you open its browser;
 Apple's package is downloaded when you install `container`; and other Macs are reached only once
-paired. **About Flotilla** lists every address and when.
+paired. **Settings ▸ About** lists every address and when.
 
 ### What is a `.flotilla` file?
 

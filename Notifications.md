@@ -83,11 +83,13 @@ These go out:
 | **`container` stopped** | on This Mac or a host | On |
 | **A network lost its connection** | a container network loses its link to this Mac | On |
 | **A Mac is waiting for approval** | a Mac asks to join with your enrolment key | On |
+| **A container is unhealthy** | a container's [health check](Containers#restart-policy-and-health-checks) fails | On |
 | **A Mac is answering again** | a host you were told about comes back | Off |
 | **Container exited unexpectedly** | a container on this Mac stops without being asked to | Off |
+| **A job you started failed** | a task in [Tasks](Menu-Bar-and-Window#tasks) fails, with **Show Task** in Flotilla | On |
 | **Image pull finished** / **Build finished** | when Flotilla is not in front | Off |
 
-Each has a switch in **Settings ▸ General ▸ Notifications**. Errors cannot be switched off. See
+Each has a switch in **Settings ▸ Notifications**. Errors cannot be switched off. See
 [Settings](Settings#notifications).
 
 Some notices **never** go to Notification Centre: a version difference, an available update, a

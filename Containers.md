@@ -1,25 +1,25 @@
 # Containers
 
-The primary view is a **table**, with cards as an alternate toggle. Cards were the original
-concept and lost on evidence: they stop scaling somewhere past twenty rows, and a screenshot of a
-dense UI is what you are actually trying to read.
+Containers is a list of rows on the left and the selected container's page on the right. There is
+no table and no Cards. See [Views and filtering](Views-and-Filtering) for rows and the split view.
 
 Once you have paired a host, the list is the **fleet's**: This Mac's containers and every paired
-host's, in one table, with a **Host** column saying where each one runs. The **Host** filter
+host's, in one list, with the host as a chip on each row that is not This Mac's. The **Host** filter
 narrows it to one Mac. Groups are rows in the same list — see [Groups](#groups) below.
 
 ## The toolbar
 
 Every section shares the same toolbar shape and the same control order, so nothing moves as you
-change section. Table or cards, hideable columns, the filter, search, sorting, multi-select and
-bulk actions are all covered in **[Views and filtering](Views-and-Filtering)**.
+change section. The split view, the filter, sorting, multi-select and bulk actions are all covered
+in **[Views and filtering](Views-and-Filtering)**. Search is the box in the window bar.
 
 The filter here asks two independent questions — **State**, and **Show**: **Groups and
 containers**, **Groups only** or **Containers only** — plus **Host** once a host is paired. The
-search field takes `is:running`, `image:`, `host:` and `tag:` as well as plain words.
+search box takes `is:running`, `image:`, `host:` and `tag:` as well as plain words.
 
-The **+** menu has **Run Container…**, **New Group…** and **Suggestions…**. The same three are in
-the **File** menu, and **Go To…** (⌘K) reaches them too.
+The **+** menu has **Run Container…**, **New Group…** and **Suggestions…**, which opens the
+[Suggestions](Groups-and-Suggestions#suggestions) section. The same three are in
+the **File** menu, and the search box (⌘K) reaches them too.
 
 ## Running a container
 
@@ -42,6 +42,9 @@ would then refuse.
 - **Command** — left empty, the image runs its own entrypoint.
 - **Detach**, **Architecture**, **Rosetta inside the container**, and **Limit CPU and memory**.
   Defaults come from Settings ▸ Resources.
+- **Restart and health** — whether Flotilla starts the container again if it stops, and how it
+  checks the container is working. It needs the container to have a name. See
+  [below](#restart-policy-and-health-checks).
 
 **Architecture** is **Automatic**, **arm64** or **amd64**. Automatic runs the arm64 build on Apple
 silicon; amd64 runs the Intel build under Rosetta. An image with only one build ignores the choice.
@@ -52,9 +55,9 @@ it needs Rosetta installed on the Mac the container runs on.
 
 ## Row actions
 
-Each row carries the lifecycle controls, an overflow menu and `Delete`, icon-only and on the row
-they act on rather than appearing on hover. Which controls appear depends on state — a stopped
-container has no Restart, and the slot holds a placeholder so the columns stay aligned.
+While the pointer is over a row, or the row is selected, it shows **Start** or **Stop** — a group
+shows Stop while anything in it runs — and **⋮**. **Restart**, **Tags** and **Delete** are in **⋮**,
+in the right-click menu and in the page's header. They are the same menu.
 
 **Bulk deletion always asks and cannot be turned off.** Single-item deletion asks only when
 *Confirm destructive actions* is on in Settings — turn it off and a single Delete goes straight
@@ -76,22 +79,22 @@ Items that open This Mac's own tools are not offered for a host's container: **T
 
 ## Container detail
 
-Click the name — the name itself, not a button next to it. Detail is **embedded in the window**,
-with a Back button and a stepper through the containers *as currently filtered and sorted*.
+Click a row. Its page opens in the right-hand pane, with ↑ ↓ buttons to step through the containers
+*as currently filtered and sorted*, and an expand button for more width.
 
-Tabs: **Overview · Terminal · Logs · Inspect**, then **Processes · Files** after a divider.
+Tabs: **Overview · Processes · Logs · Inspect**, then **Terminal · Files** after a divider.
 
-The first four are the tabs a [machine](Machines) also has, in the same order, so moving between a
-container and a machine does not move the tabs under you. What only a container can offer comes
-after the divider. Reopening a container returns you to the tab you were last on for it, for as
-long as Flotilla runs.
+Every page puts its tabs in the same order, so moving between a container and a
+[machine](Machines) does not move the tabs under you. The ways in — Terminal, Files — come after the
+divider. The tab you were on stays as you step from one container to the next.
 
-- **Overview** — state, image, published ports, addresses, uptime. Ports offer **Copy** as the
+- **Overview** — state, image, published ports, addresses, uptime, and the
+  [Restart and health](#restart-policy-and-health-checks) card. Ports offer **Copy** as the
   primary action; see [Views and filtering](Views-and-Filtering) for why Open in browser is not.
-- **Terminal** — a real shell. See [Terminal](Terminal).
+- **Processes** — what is running inside.
 - **Logs** — this container's output. The combined feed is in the sidebar's Logs section.
 - **Inspect** — the full `inspect` payload, as a table or as JSON.
-- **Processes** — what is running inside.
+- **Terminal** — a real shell. See [Terminal](Terminal).
 - **Files** — browse the filesystem, copy files in and out. See [Files](Files).
 
 A host's container has **Overview**, **Logs**, **Inspect** and **Processes** only.
@@ -123,8 +126,7 @@ the only alternative used to be deleting it.
 
 Then **Run Again with Changes…**, **Tags**, and a **Copy** submenu with **Name**, **Image**,
 **Ports**, **IP / Network** and **Port URL** — the last a `http://localhost:` address you can paste
-into a browser, left out when nothing is published. Then **Delete**. All of it is available in
-Cards too.
+into a browser, left out when nothing is published. Then **Delete**.
 
 The Inspect tab has its own **Copy JSON** — the payload with secrets redacted — plus **Reload**, a
 **Table / JSON** toggle and a **Filter keys** field. Redaction there is narrower than in a support
@@ -151,6 +153,77 @@ host's own follow.
 
 The machine Logs tab is this same screen. They used to be two, and the machine's had none of it.
 
+## Restart policy and health checks
+
+`container` has neither a restart policy nor a health check, and it does not report a container's
+exit code. A container that exits with code 3 shows only *stopped*. So Flotilla runs both itself,
+and it is honest about what it cannot tell.
+
+**The Mac that runs the container runs its policy.** A host keeps restarting and checking its
+containers while its admin is away.
+
+Set a policy in the Run form's **Restart and health** field, or later on the container's
+**Overview**, in the **Restart and health** card, with **Edit…**. The card shows the policy, the
+latest health result and when it was checked, and the five latest things Flotilla did and why. Flotilla
+keeps the last 50.
+
+### Restart
+
+- **Never** is the default. Flotilla leaves the container alone.
+- **If it stops unexpectedly** restarts it whenever it stops, unless the stop was made in Flotilla.
+  A stop you or an admin make in Flotilla is deliberate and is respected. Any other stop is
+  restarted, including after the Mac or `container` comes back.
+
+There is no *on failure* choice. With no exit code, there is nothing to judge failure by. A stop
+typed in Terminal looks the same as a crash, so it is restarted too. The editor says so.
+
+Restarts wait 0, 10, 30, 60, 120, then 300 seconds. After **five restarts in ten minutes**, Flotilla
+stops trying and raises an error notice with **Start** as the fix. The card says it gave up. Start the
+container yourself to try again. A container that stays up for ten minutes resets the count.
+
+### Health checks
+
+Turn on **Check its health**, then pick one kind:
+
+- **Port answers.** A connection to one of the container's published ports is accepted.
+- **HTTP returns OK.** A `GET` of a path on one of the container's published ports returns 2xx or
+  3xx. The path starts with `/`.
+- **Command succeeds.** A command runs in the container and exits 0. It is a list of words, up to
+  eight, and not a shell line. Write `sh -c …` yourself if you want a shell.
+
+Port and HTTP checks connect to `127.0.0.1` on the Mac running the container, and only to a TCP port
+**that container publishes**. That is checked when you save, and again before every check, because a
+container's ports can change. A check can't be pointed at another address, or at another service on
+the Mac.
+
+Each check has four settings:
+
+| Setting | Range | Default |
+|---|---|---|
+| **Every** | 5 seconds to an hour | 30 s |
+| **Timeout** | 1 to 60 seconds, shorter than the interval | 5 s |
+| **Unhealthy after** | 1 to 10 failures in a row | 3 |
+| **Grace after start** | 0 to 600 seconds | 30 s |
+
+A failure inside the grace period does not count, because the service may still be starting.
+
+**Unhealthy raises a warning notice** with **Restart** as the fix. Flotilla does not restart the
+container for you unless you turn on **Restart it when unhealthy**. It is off by default. Those
+restarts count towards the same five in ten minutes.
+
+When Flotilla is not in front, the notice also goes to Notification Centre. That is the category *A
+container is unhealthy*, on by default. See [Notifications](Notifications).
+
+### On a host
+
+An admin can set a restart policy, and **port and HTTP checks**, on a host's containers. A **command
+check can only be set on the Mac itself**, by its owner. A command check runs in the container with
+the host's local-owner permissions, and Flotilla's connection never runs a command on another Mac. The
+host refuses one if it is sent, and re-checks at every run, so nothing stored earlier can get past.
+
+The card shows the host's last report and says which Mac keeps the policy. A host on an older
+Flotilla says it needs a newer one. Health-check and restart-policy actions need beta 5 on the host.
+
 ## Groups
 
 A group is a saved, ordered set of containers that start and stop together. It shows in this list
@@ -161,6 +234,7 @@ The group's menu has **Edit…**, **Start**, **Stop**, **Restart**, **Save to Fi
 delete: **Delete Group…** forgets the group and leaves its containers, and **Delete Group and
 Containers…** removes both. Groups run on This Mac.
 
-A group is a sequence, not an orchestrator: nothing watches its members afterwards or restarts
-them. See [Groups and suggestions](Groups-and-Suggestions) for how start order, readiness ports and
+A group is a sequence, not an orchestrator: the group itself watches nothing and restarts nothing.
+Each member can have its own [restart policy and health check](#restart-policy-and-health-checks),
+set on that container's page. See [Groups and suggestions](Groups-and-Suggestions) for how start order, readiness ports and
 passwords work.

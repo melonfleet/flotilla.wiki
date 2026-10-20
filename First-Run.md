@@ -1,21 +1,18 @@
 # First run
 
-The first time Flotilla opens it asks **two questions and no more**, then runs a **preflight**
-before it shows you anything. Onboarding that marches through every preference gets dismissed
-blind; these two have no defensible default, so they are asked rather than assumed.
+The first time Flotilla opens, it opens the **Setup Assistant** in a window of its own, with five
+steps and a Finish. Flotilla also runs a **preflight** on `container` before it trusts any number.
 
-## 1. How should Flotilla look?
+Every step has a default, so pressing **Continue** all the way through gives a sensible setup. The
+steps are listed down the left, with *Step 2 of 5* at the top. Return continues and Esc goes back.
+**Back** keeps what you did. A tick in the list means a step was answered, not only seen.
 
-**Auto**, **Light** or **Dark**. **Auto** is pre-selected, so pressing Continue without thinking
-gives the system-following behaviour most people want — including the automatic switch at sunset —
-and the first paint does not change under you when you do. "Follow the system" is a choice rather
-than an absence of one, which is why it is asked at all.
+If you close the assistant part way, it is offered again next time. Run it again whenever you like
+from **Help ▸ Setup Assistant…**.
 
-The colour themes come later, in **Settings ▸ General**. See [Settings](Settings).
+## 1. Welcome
 
-## 2. How will you use this Mac?
-
-**Admin** or **Host**:
+**How will you use this Mac?** Admin or Host:
 
 - **Admin** — the Mac you sit at. It manages its own containers and, once you pair them, other
   Macs'. It listens on nothing.
@@ -23,36 +20,87 @@ The colour themes come later, in **Settings ▸ General**. See [Settings](Settin
   on the local network for its paired admins.
 
 Whether a Mac listens on the network at all is not something anybody should find out about later,
-so it is asked here. **Admin is pre-selected** because it listens on nothing. You can change it in
-**Settings ▸ Host Mode**. If your organisation's profile sets the role, the sheet says so instead of
-asking. See [Hosts](Hosts).
+so it is asked here. **Admin is pre-selected** because it listens on nothing. A host also gets a
+box, ticked, to open Flotilla at login so its admin can reach it after a restart.
 
-## 3. Only if `container` is missing
+You can change the role later in **Settings ▸ Hosts and Fleet**. If your organisation's profile sets
+it, the step says so instead of asking. See [Hosts](Hosts).
 
-On a Mac without Apple's `container`, a third section appears.
+## 2. Make It Yours
 
-On an **admin**, a checkbox — ticked — offers to **download and install `container` 1.5.0** when you
-continue: Apple's installer, about 118 MB from Apple's GitHub releases. Flotilla checks the package
-is Apple's, then **Apple's Installer** asks for your password — Flotilla never performs a privileged
-install silently. After that it offers the kernel containers run on.
+**Auto**, **Light** or **Dark**, and the themes for light and dark. **Auto** is pre-selected: it
+follows macOS, with the light theme by day and the dark one after sunset if macOS switches. "Follow
+the system" is a choice rather than an absence of one, which is why it is asked. All of it is in
+**Settings ▸ General** too. See [Settings](Settings).
 
-On a **host**, nobody may be at the keyboard, so Flotilla installs `container` and its kernel itself
-once its [Flotilla Helper](Flotilla-Helper) is switched on — in **Settings ▸ Advanced**, or by your
-organisation's profile.
+## 3. Greta
+
+Meet [Greta](Greta), Flotilla's assistant. She runs on this Mac with Apple's on-device model and
+sends nothing away. She answers questions and drafts things, and she never runs anything. You review
+every draft.
+
+The step says whether she is ready. If Apple Intelligence is off, or Apple's model is not ready, it
+says so and offers to open System Settings. The box to **turn on Greta** is ticked, and if she can't
+run yet it reads *so she's ready when Apple's model is*. Your organisation can lock it.
+
+## 4. Prepare This Mac
+
+What this Mac needs to run containers. Nothing here installs or asks for anything without a button.
+
+On an **admin**, a checkbox, ticked, offers to **download and install `container` 1.5.0** when you
+continue. It is Apple's installer, about 118 MB from Apple's releases on GitHub. Flotilla checks the
+package is Apple's, then **Apple's Installer** asks for your password. Flotilla never performs a
+privileged install silently. After that it offers the kernel containers run on. Flotilla asks for Local
+Network access when you first add a host, not before.
+
+On a **host**, nobody may be at the keyboard, so there are three things:
+
+- **`container`.** Flotilla installs it and its kernel itself once the Flotilla Helper is on.
+- **The Flotilla Helper.** Its background service does the jobs that need administrator rights: DNS
+  names across Macs, installing `container`, and installing Flotilla updates. macOS asks you to
+  approve it once, in **System Settings ▸ General ▸ Login Items & Extensions**, or your
+  organisation's profile does. See [Flotilla Helper](Flotilla-Helper).
+- **Local Network.** Needed so an admin Mac can find and manage the host. macOS asks once. Choose
+  **Request Access**, then **Allow**. A configuration profile cannot grant this.
+
+**Not now** is offered where the step is optional: installing `container` on an admin, the Helper on
+a host, and Greta when she can't run yet. There is never a global Skip. On a host, **Not now** on
+this step still saves the role, because a host that isn't listening isn't a host.
+
+## 5. Online Checks
+
+Flotilla reaches the internet by itself for two things, and nothing else. Each is a separate box,
+ticked, and each says exactly what it contacts.
+
+- **Check for Flotilla updates automatically.** Reads the update feed at `melonfleet.github.io` once
+  a day. An update you choose to install downloads from Flotilla's releases on `github.com`. The
+  request names Flotilla's version and nothing about this Mac.
+- **Check daily for new suggestions.** Fetches the suggestions library from
+  `raw.githubusercontent.com` once a day. The request carries nothing about this Mac, and a library
+  is used only if its signature verifies.
+
+A host has no update check of its own, because its admin updates it. Your organisation can lock
+either box.
+
+## Finish
+
+A summary of where this Mac stands: role, appearance, `container`, Greta, online checks, and on a
+host the Helper and Local Network. You can change any of it later in Settings. Overview then shows a
+**Get started** list for your role.
 
 ## The preflight
 
 Before it trusts any number, Flotilla checks `container`. It distinguishes the cases carefully,
 because "not installed" and "installed but not running" want completely different responses from
 you. Each gets a banner at the top of Overview and This Mac's page saying what is wrong, with the one
-button that fixes it, and the sidebar's bottom band says the same in a line.
+button that fixes it, and the status bar's container dot says the same.
 
 | What it finds | The banner | The fix |
 |---|---|---|
 | No binary | `container` isn't installed | **Download and Install `container` 1.5.0** |
 | Older than 1.0.0 | `container` isn't installed, saying which version is too old | the same download |
 | Service stopped | The container runtime isn't running | **Start** |
-| Upgraded, but the service is still the old build | The container runtime is not available, naming both builds | **Restart Container System** in the sidebar's bottom band |
+| Upgraded, but the service is still the old build | The container runtime is not available, naming both builds | **Restart Container System** in the status bar's container menu |
 | No kernel | No kernel is installed | **Download Kernel** |
 | Anything else | The container runtime is not available, with the reason | **Retry** |
 
@@ -61,7 +109,7 @@ as them: amber, plain wording and a button, with the red triangle kept for state
 really is wrong. In those states every number below the banner is stale, which is why it sits above
 everything.
 
-The oldest `container` Flotilla accepts is 1.0.0. Beta 4 is built and tested against **1.5.0**, and
+The oldest `container` Flotilla accepts is 1.0.0. Beta 5 is built and tested against **1.5.0**, and
 a host older than that gets an **Upgrade** offer — see [Updates](Updates).
 
 ### Is the `container` CLI there?

@@ -34,7 +34,7 @@ every address and when.
 
 ## Getting the app
 
-**Flotilla 1.5.0.0 is in beta.** Each release on
+**Flotilla 1.5.0-beta.5 is in beta.** Each release on
 [GitHub Releases](https://github.com/melonfleet/flotilla/releases) is signed with Developer ID and
 notarised, in four forms:
 
@@ -92,9 +92,9 @@ Application certificate, a Developer ID Installer certificate for the `.pkg`, an
 
 ## The Flotilla Helper
 
-The Helper is optional. It carries out the few jobs that need root: DNS domains, the fleet's name
-resolution, installing Apple's `container`, and installing a Flotilla update on a host. Turn it on
-in **Settings ▸ Advanced**, then approve it in **System Settings ▸ General ▸ Login Items &
+The Helper is a background service, and optional. It carries out the few jobs that need root: DNS domains, the fleet's name
+resolution, installing Apple's `container`, and installing a Flotilla update on a host. A signed copy of Flotilla
+registers it at launch. Approve it once in **System Settings ▸ General ▸ Login Items &
 Extensions**. A configuration profile can pre-approve it on a managed Mac. See
 [Flotilla Helper](Flotilla-Helper).
 

@@ -5,7 +5,7 @@ are **hosts** — a rack of Mac minis, say, or a spare Mac under a desk. Admins 
 directly, over TLS on your own network, with no server in between.
 
 Both roles run their own containers. "Host" only means another Mac may manage this one. The role is
-chosen on first run and changed in **Settings ▸ Host Mode**; a configuration profile can set it. An
+chosen on first run and changed in **Settings ▸ Hosts and Fleet**; a configuration profile can set it. An
 admin listens on nothing; a host listens on port 7868 for the admins it trusts.
 
 ## The Hosts list
@@ -40,7 +40,7 @@ Screen Sharing and File Sharing use it too.
 
 ### With a pairing code
 
-For a single Mac. On the host, **Settings ▸ Host Mode ▸ Show Code** shows an eight-character code
+For a single Mac. On the host, **Settings ▸ Hosts and Fleet ▸ Show Code** shows an eight-character code
 like `ABCD-EFGH`. It lasts ten minutes and allows five wrong tries. Type it on the admin; then both
 Macs show **the same four words**. Compare them and confirm on both.
 
@@ -74,8 +74,12 @@ again, pair it again.
 
 ## Each Mac's page
 
-**Overview · System · Flotilla · Settings · Updates · Activity** — the same for This Mac as for a host,
+**Overview · System · Flotilla · Updates · Settings · Activity** — the same for This Mac as for a host,
 because a page that differs for one Mac is a page you have to learn twice.
+
+A paired host's page adds three tabs after a divider: **SSH · Files · Screen Sharing**. See
+[SSH, Files and Screen Sharing](#ssh-files-and-screen-sharing). This Mac's page has none of them. It
+does not connect to itself.
 
 - **Overview** — that Mac's notices first, each with its fix; then its state, with **Start**,
   **Stop…** and **Restart…** where allowed, hardware, what is running, versions and usage.
@@ -87,6 +91,73 @@ because a page that differs for one Mac is a page you have to learn twice.
 - **Updates** — see [Updates](Updates).
 
 A host on an older Flotilla reports less, and the newer facts show as a dash with a note.
+
+## SSH, Files and Screen Sharing
+
+Three tabs on a paired host's page are macOS's own ways in. Flotilla has **no remote shell of its
+own**. These use this Mac's `ssh`, Finder and Screen Sharing, with your own login on the host, and
+the host's own sharing settings still decide whether they answer.
+
+Each tab has a **dot**: green when the service is on at that host, red when it is off, grey when the
+host has not said. An older Flotilla on the host reports nothing, which shows as grey, never as off.
+A host works out whether the service is on by checking whether anything is listening for other Macs
+on ports 22, 5900 and 445.
+
+**Connect as** names the user. It is set on the host's **System** tab and on the SSH tab, and is kept
+with the host on this Mac. Left empty, Flotilla uses the user signed in on the host.
+
+Clicking a tab shows a page. It starts nothing. The page's button does that.
+
+If the service is off or unknown, the page says what it is, where its switch is (**System Settings ▸
+General ▸ Sharing** on the host), and links Apple's instructions. The report is a port check, and your
+own `ssh` config may use another port, so the button is still there, as **… anyway**.
+
+### SSH
+
+**Start SSH Session** opens a real terminal in the tab, running this Mac's `/usr/bin/ssh` to the
+host. The page shows the exact command first. Flotilla gives `ssh` only the host and the user, plus its own key when it has one. It adds
+no other options, no command and no shell. Your keys, agent and `~/.ssh/config` all work. If the host asks
+for a password, you type it into the terminal. Flotilla passes your keystrokes through and keeps them
+nowhere, and it never stores or logs a password or passphrase.
+
+You can open more sessions. A tab that already has a session goes straight to it.
+
+**Sign in with an SSH key** says whether a session will ask for a password. It lists the keys you
+already have, and Flotilla never changes, copies or reads them. **Set Up SSH Key…** shows three
+steps, each a button with a sentence saying what it runs, in the tab's terminal:
+
+1. **Make a Key.** Runs `ssh-keygen` to make Flotilla's own key, `~/.ssh/flotilla_ed25519`. It asks
+   for a passphrase. Flotilla uses this key for its hosts only. Sessions use it while it exists.
+2. **Copy Key to the host.** Runs `ssh-copy-id`. The host asks for its password once. The private key
+   stays on this Mac.
+3. **Try It.** Starts a session. It should go straight in.
+
+Once there is a key, you can also:
+
+- **Regenerate Key…** It first lists every step. It sets the old pair aside, as
+  `flotilla_ed25519.old-<date>`, and deletes nothing. It then makes a new key, puts it on this host,
+  and, if you leave the box ticked, takes the old key's lines off the host's `authorized_keys`. It
+  saves that file as `authorized_keys.flotilla-bak` first, and changes nothing unless the new key is
+  already in it. Other hosts that had the old key are each offered **Copy to … too**.
+- **Remove Key from This Host…** Takes Flotilla's key off the host's `authorized_keys` the same way,
+  and leaves the key on this Mac.
+
+Only one key step runs at a time, across all hosts. The page also shows the commands for doing it by
+hand in Terminal.
+
+### Files
+
+**Open in Finder** opens `smb://` in Finder, which mounts the host's shared folders. You sign in as a
+user on the host. Nothing is browsed in the Flotilla window. This is the host's File Sharing and
+nothing to do with the container [Files](Files) tab.
+
+### Screen Sharing
+
+**Open Screen Sharing** opens `vnc://` in macOS's Screen Sharing app. On a managed Mac, Remote
+Management includes it, and the page links Apple's instructions for both.
+
+The address is the one Flotilla already uses for the host. A host found over Bonjour is reached by its
+`.local` name.
 
 ## What the host's owner keeps
 

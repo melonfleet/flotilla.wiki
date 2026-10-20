@@ -16,8 +16,10 @@ Once you have paired a host, the list includes each host's images, with a **Host
 
 They were two toolbar buttons and two screens. Both forms are short, and neither filled the column
 it was given, so they share one screen with one information rail that follows whichever source you
-pick. The button in the corner is named for what it will do, **Pull** or **Build**, rather than a
-generic Create. **Pull Image…** and **Build Image from Dockerfile…** are also in the **File** menu.
+pick. The main action at the top right is **▶** for both. Hover over it to see whether it will **Pull** or
+**Build**. Starting either returns you to the Images list, and the job runs in
+[Tasks](Menu-Bar-and-Window#tasks). Two pulls are two tasks, and a pull or a build on this Mac has a
+**Stop** button. **Pull Image…** and **Build Image from Dockerfile…** are also in the **File** menu.
 
 ## Pulling an image
 
@@ -35,8 +37,8 @@ seconds a list command gets. Progress is reported as the CLI reports it.
 
 Once a host is paired, **Pull to** lists This Mac and every host, each with its `container`
 version or why it cannot be asked — "not answering", or "checking…". Tick the Macs you want and
-each one pulls from the registry **itself**, all at the same time, with a line per Mac in the
-progress panel.
+each one pulls from the registry **itself**, all at the same time, with a line per Mac in its
+task.
 
 A Mac signed in to a private registry pulls with **its own** sign-in. Flotilla sends none: the
 admin's registry password never leaves the admin Mac. If a host needs to pull from a private
@@ -194,6 +196,14 @@ what dies, which is more than a yes or no. "Unused" is worked out from the conta
 see, so the list you are shown is the list that is deleted.
 
 Bulk deletion always confirms and that cannot be turned off.
+
+## Vulnerabilities
+
+An image from the suggestions library shows a **Vulnerabilities** card on its page, and a chip on its
+row, when the daily report lists critical or high findings for it. The same card shows on the page of
+a container made from it. Findings are advice only, and nothing is stopped or changed because of them.
+An image you built or pulled yourself is not covered. See
+[Vulnerability reports](Groups-and-Suggestions#vulnerability-reports).
 
 ## Running a container from an image
 
